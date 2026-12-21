@@ -2,6 +2,15 @@ name: Azure OIDC read-only validation
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Inspect the OIDC subject without Azure access, or run the approved read-only proof'
+        type: choice
+        required: true
+        default: subject-only
+        options:
+          - subject-only
+          - azure-read
 
 permissions:
   contents: read
@@ -20,13 +29,64 @@ jobs:
     env:
       AZURE_CORE_OUTPUT: none
     steps:
+      - name: Verify the exact GitHub OIDC subject without logging the token
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
+
+          audience = "api://AzureADTokenExchange"
+          issuer = "https://token.actions.githubusercontent.com"
+          environment = "oidc-readonly"
+          repo = os.environ["GITHUB_REPOSITORY"]
+          request_url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          separator = "&" if "?" in request_url else "?"
+          request = urllib.request.Request(
+              request_url + separator + urllib.parse.urlencode({"audience": audience}),
+              headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]},
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              token = json.load(response)["value"]
+          # Diagnostic claim inspection only: Entra validates token signatures
+          # during the later exchange. Never print the JWT or bearer token.
+          payload = token.split(".")[1]
+          claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+          expected = {
+              "iss": issuer,
+              "aud": audience,
+              "repository": repo,
+              "ref": "refs/heads/main",
+              "event_name": "workflow_dispatch",
+              "environment": environment,
+          }
+          for key, value in expected.items():
+              if claims.get(key) != value:
+                  raise SystemExit(f"ALZ_OIDC: FAIL unexpected {key} claim")
+          owner, name = repo.split("/", 1)
+          legacy = f"repo:{repo}:environment:{environment}"
+          immutable = (f"repo:{owner}@{claims['repository_owner_id']}/"
+                       f"{name}@{claims['repository_id']}:environment:{environment}")
+          subject = claims["sub"]
+          if subject not in (legacy, immutable):
+              raise SystemExit("ALZ_OIDC: FAIL unreviewed subject format")
+          print(f"ALZ_OIDC_SUBJECT: {subject}")
+          print("ALZ_OIDC: PASS expected repository, main ref, environment, issuer and audience")
+          print("ALZ_OIDC: no token printed; no Azure exchange performed by this step")
+          PY
       - name: Authenticate to Azure using federation
+        if: inputs.mode == 'azure-read'
         uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       - name: Verify allowed resource-group read and denied adjacent scope
+        if: inputs.mode == 'azure-read'
         shell: bash
         run: |
           set -euo pipefail

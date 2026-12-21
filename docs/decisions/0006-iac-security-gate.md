@@ -1,6 +1,6 @@
 # ADR-0006: Risk-based IaC security gate and state telemetry
 
-**Status:** Accepted for lab CI by project-owner commit/push; hosted High/Critical gate passed in run 3. Live ACL change, negative gate test, state telemetry and required merge protection pending.
+**Status:** Accepted for lab CI; hosted High/Critical gate passed in run 3 and the negative regression passed in run 4. Direct ACL readback, state telemetry and required merge protection pending.
 **Date:** 2026-12-21  
 **Requirements:** SEC-04, SEC-05, SEC-08, SEC-09, BR-05
 

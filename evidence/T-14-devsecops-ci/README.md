@@ -1,7 +1,7 @@
 # T-14 - DevSecOps Static CI and Repository Security
 
 **Controls:** CTRL-08, CTRL-09  
-**Status:** Local formatting and validation passed for all six Terraform roots. Hosted run 3 passed all eleven jobs including the enforcing HIGH/CRITICAL gate. Eight medium/low advisory findings remain. Negative gate test, live ACL and merge protection pending.
+**Status:** Local formatting and validation passed for all six Terraform roots. Pass for static CI scope: hosted run 4 passed all eleven jobs including the real HIGH/CRITICAL gate and negative regression. Eight medium/low advisory findings remain. Direct ACL readback, state telemetry and merge protection remain pending separately.
 
 ## Local checks - 2026-12-21
 
@@ -87,3 +87,9 @@ Operator reported a post-change Terraform plan with `No changes. Your infrastruc
 ## Negative gate regression preparation
 
 Added a scanner-only fixture outside the Terraform deployment roots and a second step in the existing `iac-security-gate` job. The step uses the installed pinned Trivy CLI with the gate's HIGH/CRITICAL severity and exit code 1, and verifies both the exact failure status and the expected AZU-0012 critical finding. The fixture has no Azure credentials or identifiers and is never applied. Local formatting of the fixture and all actual roots passed. Hosted regression execution is pending; Trivy is not installed in the local execution environment. This test is intentionally independent of live resource deployment and does not verify protected-branch merge enforcement.
+
+## Fourth hosted execution - 2026-12-21
+
+[Terraform CI run 4](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone/actions/runs/50865936400), commit `06e0dfc`: all eleven jobs passed. Independently reviewed the actual `iac-security-gate` job log. The real gate succeeded; its subsequent isolated fixture was scanned by Trivy 0.77.0 and returned one Critical failure, AZU-0012, with exit code 1. The script verified the status and exact finding and emitted `PASS: negative canary was rejected by the HIGH/CRITICAL gate (AZU-0012, exit code 1)`. Green CI is expected because rejection was the test's acceptance criterion. No Terraform plan/apply or Azure authentication occurred. This verifies scanner enforcement for the tested fixture, not repository merge protection or live cloud denial. Hosted T-14 static CI scope passed.
+
+Independently reviewed the operator's [negative gate screenshot](03-iac-security-gate-success.png). The successful job list, Critical AZU-0012 report and expected exit-code-1 PASS message are visible. Displayed resource names are synthetic fixture values; no actual Azure identifiers, secrets, tokens or local paths are visible. Suitable for the intended public evidence set after overall publication review.

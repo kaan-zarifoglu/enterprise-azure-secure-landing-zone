@@ -17,3 +17,13 @@ This test demonstrates a separate GitHub federated workflow identity with no cli
 ## Expected outcome
 
 The approved ARM resource-group query succeeds without a client secret; excluded resource-group access fails due to authorization. No workflow token or role can modify resources through the assigned Reader role. No deployment, state access, private runner or branch approval is claimed verified before a separate test.
+
+## Repository prerequisites review - 2026-12-21
+
+The actual repository is private and its default branch is `main`. GitHub private-repository environment configuration/deployment branch restrictions require an eligible GitHub plan; verify availability before configuring an environment-bound trust. Do not incur subscription costs or make the repository public to enable it. If environments are unavailable, review an exact main-branch-bound subject with repository-level identifiers as a separate narrow lab design; it does not prove environment protection. GitHub's updated default subject format for newly created repositories includes immutable owner and repository IDs. Verify the actual `sub` claim (without logging the JWT or access token) in the selected workflow context before creating the Azure federated credential. The original name-only subject in the prepared code is not yet a verified match for this repository. No federation has been enabled.
+
+References: [GitHub environments and plan availability](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments), [GitHub OIDC reference](https://docs.github.com/en/actions/reference/security/oidc).
+
+## Subject-only workflow preflight
+
+Added a manual dispatch mode `subject-only` (default) to the existing GitHub OIDC workflow. It requests a token for the Azure exchange audience from the GitHub-hosted runner, locally interprets only the known claims, verifies issuer, audience, exact repository, main ref, manual event and `oidc-readonly` environment, and logs only the matching subject and a PASS message. Neither the JWT nor the runner request token is printed. The Azure login and ARM operations run only if `azure-read` is intentionally selected. Local mocked preflight tests passed for legacy and immutable subject formats and failed closed on a wrong branch or unknown format. This is diagnostic claim inspection, not proof of token signature validation, environment restrictions or Azure authentication. The local GitHub CLI session could not authenticate to inspect environment settings; verify the environment and its actual deployment branch policy separately. Hosted subject-only execution and exact federation trust configuration are pending.
