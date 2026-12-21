@@ -1,0 +1,8 @@
+// T-12: replace the placeholder with the local workload_storage_account_name output.
+let WorkloadAccount = "<workload_storage_account_name>";
+StorageBlobLogs
+| where TimeGenerated > ago(2h)
+| where AccountName =~ WorkloadAccount
+| where OperationName in~ ("ListBlobs", "PutBlob")
+| project TimeGenerated, Category, OperationName, AuthenticationType, StatusCode, StatusText
+| order by TimeGenerated desc

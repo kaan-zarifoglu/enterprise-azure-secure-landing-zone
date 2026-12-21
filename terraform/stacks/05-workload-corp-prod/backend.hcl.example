@@ -1,0 +1,10 @@
+# Copy to gitignored backend.hcl after state storage is provisioned.
+# These subscription and tenant inputs refer to the management state backend.
+resource_group_name  = "rg-replace-state"
+storage_account_name = "replacewithstateaccount"
+container_name       = "tfstate"
+key                  = "05-workload-corp-prod.terraform.tfstate"
+use_azuread_auth     = true
+use_cli              = true
+tenant_id            = "00000000-0000-0000-0000-000000000000"
+subscription_id      = "00000000-0000-0000-0000-000000000000"

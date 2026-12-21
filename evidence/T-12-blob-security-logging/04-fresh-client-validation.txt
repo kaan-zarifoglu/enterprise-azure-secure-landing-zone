@@ -1,0 +1,12 @@
+T-12 - Fresh client events after Blob diagnostic settings deployment
+Date: 2026-12-20
+Source: operator-supplied filtered Azure managed boot diagnostics from the repeat validation VM.
+The storage account name is redacted. These are client-side outcomes; corresponding central log ingestion must be verified separately.
+
+ALZ_VALIDATION: START private Blob Storage validation
+ALZ_VALIDATION: PASS DNS [REDACTED-STORAGE-ACCOUNT].blob.core.windows.net -> 10.20.2.4
+ALZ_VALIDATION: PASS TCP/443 reachable
+ALZ_VALIDATION: PASS TCP/80 connection timed out; consistent with deny rule
+ALZ_VALIDATION: PASS managed identity authenticated Blob List HTTP 200
+ALZ_VALIDATION: PASS Managed Identity write denied HTTP 403 (AuthorizationPermissionMismatch)
+ALZ_VALIDATION: COMPLETE all positive and negative client validation checks passed

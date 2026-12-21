@@ -1,0 +1,11 @@
+# Architecture Decision Records
+
+| ADR | Decision | Status |
+|---|---|---|
+| [0001](0001-subscription-separation.md) | Separate platform and workload subscriptions | Proposed |
+| [0002](0002-terraform-state-boundaries.md) | Independent Terraform roots and state | Accepted; implementation in progress |
+| [0003](0003-bootstrap-provider-and-state-security.md) | AzureRM-only, secured state bootstrap | Accepted; bootstrap deployed, governance backend initialised |
+| [0004](0004-staged-storage-guardrails.md) | Extend workload storage guardrails through staged Audit-to-Deny rollout | Accepted; Audit compliance and Deny tests verified (T-10) |
+| [0005](0005-federated-ci-and-state-boundaries.md) | Separate static CI, scoped OIDC and Terraform state permissions | Proposed; read-only proof prepared (T-15) |
+
+Record alternatives and trade-offs rather than just configuration steps. Use the [ADR template](0000-template.md) for subsequent decisions.

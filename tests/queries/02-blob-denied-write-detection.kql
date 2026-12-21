@@ -1,0 +1,9 @@
+// A 403 write is a triage signal, not by itself proof of a security incident.
+StorageBlobLogs
+| where TimeGenerated > ago(2h)
+| where _ResourceId contains "/resourceGroups/rg-alz-corp-prod-weu/"
+| where Category =~ "StorageWrite"
+| where StatusCode == "403"
+| where StatusText =~ "AuthorizationPermissionMismatch"
+| summarize DeniedOperations = count(), LastSeen = max(TimeGenerated)
+    by OperationName, AuthenticationType, StatusText

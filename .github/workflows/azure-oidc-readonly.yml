@@ -1,0 +1,47 @@
+name: Azure OIDC read-only validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-azure-access:
+    # This is not a PR or deployment job. Configure the GitHub environment's
+    # deployment restrictions before enabling the Azure federated credential.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: oidc-readonly
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_CORE_OUTPUT: none
+    steps:
+      - name: Authenticate to Azure using federation
+        uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Verify allowed resource-group read and denied adjacent scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          az group show --name rg-alz-corp-prod-weu --query '{Name:name,Location:location}' --only-show-errors --output table
+          echo 'ALZ_OIDC: PASS federated read of Corp workload resource group'
+
+          # The separately owned Defender export group exists in the same
+          # subscription but is not in this identity's assigned scope.
+          if denied=$(az group show --name rg-alz-corp-security-export-weu --only-show-errors --output none 2>&1); then
+            echo 'ALZ_OIDC: FAIL unexpected access outside assigned resource group'
+            exit 1
+          elif grep -Eiq 'AuthorizationFailed|AuthorizationPermissionMismatch|Forbidden' <<< "$denied"; then
+            echo 'ALZ_OIDC: PASS access to adjacent resource group rejected by authorization'
+          else
+            echo 'ALZ_OIDC: INCONCLUSIVE adjacent resource-group read failed for an unverified reason'
+            exit 1
+          fi
+          echo 'ALZ_OIDC: COMPLETE read-only federation and scope checks passed'

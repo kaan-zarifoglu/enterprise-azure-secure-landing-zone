@@ -1,0 +1,17 @@
+# Security Control Matrix
+
+**Status:** Implementation and verification in progress. This is a lab control mapping, not a claim of regulatory compliance.
+
+| Control ID | Requirement | Planned implementation | Type | Test | Status |
+|---|---|---|---|---|---|
+| CTRL-01 | SEC-01 | Management groups and dedicated subscription associations | Preventive | T-01 | Verified (portal topology and placement only) |
+| CTRL-02 | SEC-02 | Scoped Azure Policy initiative and selected deny assignments | Preventive | T-02, T-10, T-11, T-12 | Verified - original and extended Storage deny tests, Corp custom project-tag deny/allow and Public IP deny tests passed. T-10/T-11 disposable group cleanup and no-change follow-up plans confirmed. Private Link existence audited; narrowly scoped tag exclusion documented. Earlier T-02 cleanup pending. Blob logging audit prepared (T-12) |
+| CTRL-03 | SEC-03 | Group-based Azure RBAC and scoped workload/deployment roles | Preventive | T-03, T-04, T-13 | Verified - delegated Corp Reader, container-scoped managed identity list/denied write, and SOC workspace-scoped Log Analytics Data Reader with delegated query, non-editable portal properties and post-membership-removal portal denial. Direct API write/revocation and broader cross-scope tests not separately captured |
+| CTRL-04 | SEC-04 | Private endpoints and DNS; disable protected PaaS public access | Preventive | T-04 | Verified for tested scope - private DNS, HTTPS list, managed identity write denial, disabled public/anonymous/shared-key access and denied external CLI attempt; network-only attribution limited by differing external identity |
+| CTRL-05 | SEC-05 | Central diagnostic settings, Activity Log, Defender recommendation export and Blob resource logging | Detective | T-05, T-12 | Verified - four subscription Activity Log pipelines, 28 SecurityRecommendation records in the dedicated Security workspace, Blob data-plane logging audit/remediation, actual OAuth ListBlobs HTTP 200 and PutBlob HTTP 403 ingestion and one scoped manual KQL denied-write detection. Paid alert and Sentinel integrations not enabled |
+| CTRL-06 | SEC-06 | NSGs, routing, peering and Corp resource-type guardrail; optional Firewall | Preventive | T-06, T-11 | Verified for tested workload path - connected peerings, actual HTTPS success/TCP-80 timeout and matching workload NSG decisions; simulated inbound SSH deny and Corp Public IP creation denied. Remaining endpoint/subnet NSG configuration captures pending; no Firewall deployed |
+| CTRL-07 | SEC-07 | Allowed locations policy for supported regional resources | Preventive | T-07 | Verified - allowed West Europe deployment succeeded, North Europe deployment denied by inherited assignment; cleanup confirmation pending |
+| CTRL-08 | SEC-08 | Terraform, isolated state and CI checks | Preventive | T-08, T-14 | In progress - bootstrap and governance adoption passed; remote state persistence, separate keys and all six local root format/validate checks verified. Hosted CI, static findings review and independently scoped stack/state permissions pending |
+| CTRL-09 | SEC-09 | ADRs, test records and evidence register | Assurance | T-09 | Planned |
+
+For each implemented control, execute the matching [test](../tests/README.md), record its actual result, link sanitised evidence, and document limitations. Add framework control references (such as Microsoft cloud security benchmark) only after verifying the relevant framework/version.

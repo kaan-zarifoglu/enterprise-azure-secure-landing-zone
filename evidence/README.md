@@ -1,0 +1,25 @@
+# Security Test Evidence
+
+Publish only sanitised evidence from the owned lab. Do not commit credentials, state, Terraform plans, tokens, real tenant identifiers, email addresses, application data or raw logs.
+
+Create one folder per executed test, e.g. `T-01/`, with a completed result record and selected redacted screenshots or command output.
+
+| Test ID | Date | Result | Evidence |
+|---|---|---|---|
+| T-01 | 2026-12-17 | Pass — hierarchy and subscription placement | [Verification record](T-01-management-group-hierarchy/README.md) |
+| T-02 | 2026-12-18 | Pass - initiative and assignment verified, compliant storage succeeded, both deny tests passed; cleanup confirmation pending | [Workload storage security baseline](T-02-storage-security-baseline/README.md) |
+| T-03 | 2026-12-19 | Pass - group membership and Corp Reader assignment verified, delegated read and portal write-permission checks passed; direct ARM and cross-scope negative tests not separately captured | [Group-based Azure RBAC](T-03-group-based-rbac/README.md) |
+| T-04 | 2026-12-20 | Pass for tested private path and configured public-access prohibition - private DNS, HTTPS list, scoped write denial, live Storage settings and denied external CLI attempt verified; external identity differs, so network-only denial attribution is limited; temporary VM/NIC removed per operator, residual disk check pending | [Private PaaS access](T-04-private-paas-access/README.md); [runtime output](T-04-private-paas-access/01-runtime-validation.txt) |
+| T-06 | 2026-12-20 (partial) | Hub/spoke and connected peerings verified; actual TCP/443 success and TCP/80 timeout corroborated by workload NSG rule evaluation; inbound SSH deny evaluated. Remaining endpoint/subnet NSG configuration captures pending | [Network connectivity and segmentation](T-06-network-segmentation/README.md); [IP flow verify](T-06-network-segmentation/10-ip-flow-verification.png) |
+| T-09 | Not executed | Pending | None |
+| T-10 | 2026-12-20 | Pass - initial Audit compliance, both specific Deny canaries, compliant provisioning, disposable RG removal and no-change follow-up plan verified | [Extended storage baseline](T-10-extended-storage-baseline/README.md); [Audit evidence](T-10-extended-storage-baseline/01-audit-compliance.png); [live tests](T-10-extended-storage-baseline/02-deny-enforcement.png) |
+| T-11 | 2026-12-20 | Pass - tag Audit findings, project RG remediation, narrow service-group exclusion, tag and Public IP enforcement, cleanup and no-change follow-up plan verified | [Corp governance guardrails](T-11-corp-governance-guardrails/README.md); [live tests](T-11-corp-governance-guardrails/03-enforcement-validation.png) |
+| T-12 | 2026-12-20 | Pass - diagnostic audit/remediation, central `StorageBlobLogs` list and write-denial ingestion and one scoped denied-write detection matched. Repeat-compute cleanup pending | [Blob security logging](T-12-blob-security-logging/README.md); [central ingestion](T-12-blob-security-logging/05-blob-data-plane-logs.png); [scoped detection](T-12-blob-security-logging/06-denied-write-detection.png) |
+| T-13 | 2026-12-20 / 2026-12-21 | Pass for tested scope - workspace-scoped SOC role, delegated query, read-only portal options and direct portal denial after reported membership removal verified; direct API revocation/write-denial tests not captured | [Security workspace RBAC](T-13-security-workspace-rbac/README.md); [revocation](T-13-security-workspace-rbac/04-revoked-workspace-access.png) |
+| T-14 | 2026-12-21 (partial) | All six local Terraform roots format/validate passed; GitHub static CI, lint, IaC review and secret scan configured; hosted execution pending | [DevSecOps CI](T-14-devsecops-ci/README.md) |
+| T-15 | Not executed | Prepared - optional scoped read-only GitHub OIDC identity and manual workflow; no state or deployment access | [GitHub federation](T-15-github-oidc/README.md) |
+| T-05 | 2026-12-19 / 2026-12-20 | Pass - four-subscription Activity Log ingestion and 28 Defender recommendation records in the separate Security workspace verified; disposable group cleanup pending | [Centralised monitoring](T-05-centralised-monitoring/README.md) |
+| T-07 | 2026-12-18 | Pass - positive/negative deployment and inherited enforcement verified; cleanup confirmation pending | [Allowed workload locations](T-07-allowed-locations/README.md) |
+| T-08 | 2026-12-17 (partial) | Pass - bootstrap and governance adoption subtest; post-import no-change plan and remote state verified. Broader CI and stack/state permission validation pending | [Bootstrap plan review](T-08-terraform-governance-adoption/bootstrap-plan-review.md); [deployment and backend verification](T-08-terraform-governance-adoption/bootstrap-deployment-and-backend.md); [adoption verification](T-08-terraform-governance-adoption/governance-import-plan-review.md); [governance adoption subtest](T-08-terraform-governance-adoption/README.md) |
+
+Use [test-result-template.md](test-result-template.md); never claim a test passed before it was executed. The ignored `raw/` folder is for temporary captures, not secure storage.

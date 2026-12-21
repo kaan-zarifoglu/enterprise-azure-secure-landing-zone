@@ -1,0 +1,22 @@
+# Copy to terraform.tfvars locally and replace placeholders.
+tenant_id       = "00000000-0000-0000-0000-000000000000"
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "westeurope" # Example only; confirm approved region.
+
+# After 03-security is deployed, set its workspace_resource_id output to enable the audit.
+# security_workspace_resource_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-alz-security-weu/providers/Microsoft.OperationalInsights/workspaces/law-alz-security-weu"
+
+# Secure baseline after the lab Audit review; select Audit for a new brownfield rollout.
+storage_public_network_effect = "Deny"
+storage_shared_key_effect     = "Deny"
+
+# Secure baseline after Corp tag remediation; select Audit for a new rollout.
+corp_rg_project_tag_effect = "Deny"
+
+subscription_associations = {
+  connectivity = "00000000-0000-0000-0000-000000000000"
+  management   = "00000000-0000-0000-0000-000000000000"
+  security     = "00000000-0000-0000-0000-000000000000"
+  corp         = "00000000-0000-0000-0000-000000000000"
+  sandbox      = "00000000-0000-0000-0000-000000000000"
+}

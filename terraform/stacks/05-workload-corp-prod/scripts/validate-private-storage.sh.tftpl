@@ -1,0 +1,141 @@
+#!/bin/bash
+# Runs once through cloud-init; no external packages or credentials are required.
+set -eu
+exec > >(tee -a /var/log/alz-validation.log /dev/ttyS0) 2>&1
+
+python3 -u - <<'PY'
+import email.utils
+import json
+import socket
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+account = "${storage_account}"
+container = "${container_name}"
+expected_ip = "${private_ip}"
+client_id = "${client_id}"
+host = account + ".blob.core.windows.net"
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    # Never forward a bearer token to a redirected destination.
+    def redirect_request(self, request, fp, code, message, headers, new_url):
+        return None
+
+
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+
+
+def log(message):
+    print("ALZ_VALIDATION: " + message, flush=True)
+
+
+def fail(message):
+    log("FAIL " + message)
+    sys.exit(1)
+
+
+log("START private Blob Storage validation")
+
+# Resolve the ordinary Storage hostname, not a hardcoded endpoint URL.
+for _ in range(12):
+    try:
+        addresses = sorted({item[4][0] for item in socket.getaddrinfo(host, 443, socket.AF_INET)})
+        if addresses == [expected_ip]:
+            break
+    except OSError:
+        pass
+    time.sleep(10)
+else:
+    fail("DNS did not resolve exclusively to the expected private endpoint IP")
+
+log("PASS DNS " + host + " -> " + expected_ip)
+
+try:
+    with socket.create_connection((expected_ip, 443), timeout=10):
+        log("PASS TCP/443 reachable")
+except OSError:
+    fail("TCP/443 connection failed")
+
+# A timeout is consistent with the NSG deny; refusal alone does not prove NSG attribution.
+try:
+    with socket.create_connection((expected_ip, 80), timeout=5):
+        log("FAIL TCP/80 unexpectedly reachable")
+        port_80_blocked = False
+except TimeoutError:
+    log("PASS TCP/80 connection timed out; consistent with deny rule")
+    port_80_blocked = True
+except OSError:
+    log("INCONCLUSIVE TCP/80 connection failed without a timeout; verify the NSG separately")
+    port_80_blocked = False
+
+token_url = "http://169.254.169.254/metadata/identity/oauth2/token?" + urllib.parse.urlencode({
+    "api-version": "2018-02-01",
+    "resource": "https://storage.azure.com/",
+    "client_id": client_id,
+})
+
+
+def identity_token():
+    request = urllib.request.Request(token_url, headers={"Metadata": "true"})
+    with opener.open(request, timeout=10) as response:
+        return json.load(response)["access_token"]
+
+
+def storage_request(method, path, token, body=None, extra_headers=None):
+    headers = {
+        "Authorization": "Bearer " + token,
+        "x-ms-version": "2023-11-03",
+        "x-ms-date": email.utils.formatdate(usegmt=True),
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+    request = urllib.request.Request("https://" + host + path, data=body, headers=headers, method=method)
+    try:
+        with opener.open(request, timeout=15) as response:
+            return response.status, ""
+    except urllib.error.HTTPError as error:
+        return error.code, error.headers.get("x-ms-error-code", "unspecified")
+
+
+# Identity and RBAC changes may need time to propagate. Never log the token.
+for attempt in range(24):
+    try:
+        token = identity_token()
+        status, code = storage_request("GET", "/" + container + "?restype=container&comp=list", token)
+        if status == 200:
+            break
+        log("WAIT read status=" + str(status) + " error=" + code)
+    except (OSError, KeyError, ValueError):
+        log("WAIT managed identity or storage not ready")
+    time.sleep(15)
+else:
+    fail("authenticated list operation did not succeed")
+
+log("PASS managed identity authenticated Blob List HTTP 200")
+
+# Harmless unique canary; never overwrite existing content if permissions are wrong.
+try:
+    status, code = storage_request(
+        "PUT",
+        "/" + container + "/rbac-validation-denied.txt",
+        token,
+        b"ALZ validation canary; contains no real data.\n",
+        {"x-ms-blob-type": "BlockBlob", "If-None-Match": "*", "Content-Type": "text/plain"},
+    )
+except OSError:
+    fail("write test could not complete; not proof of data-plane RBAC")
+
+if status == 403 and code == "AuthorizationPermissionMismatch":
+    log("PASS Managed Identity write denied HTTP 403 (" + code + ")")
+else:
+    fail("Expected a data-plane permission denial, received HTTP " + str(status) + " (" + code + ")")
+
+if not port_80_blocked:
+    fail("TCP/80 negative test requires investigation")
+
+log("COMPLETE all positive and negative client validation checks passed")
+PY

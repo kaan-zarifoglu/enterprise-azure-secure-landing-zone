@@ -1,0 +1,6 @@
+# Copy to backend.hcl only after state storage is provisioned.
+resource_group_name  = "rg-replace-state"
+storage_account_name = "replacewithstateaccount"
+container_name       = "tfstate"
+key                  = "03-security.terraform.tfstate"
+use_azuread_auth     = true

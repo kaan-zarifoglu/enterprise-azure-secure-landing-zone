@@ -1,0 +1,25 @@
+# Copy to terraform.tfvars locally and replace placeholders.
+tenant_id       = "00000000-0000-0000-0000-000000000000"
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "westeurope" # Example only; confirm approved region.
+connectivity_subscription_id = "00000000-0000-0000-0000-000000000000" # Hub provider target, not the backend subscription.
+
+# Security stack workspace_resource_id output; use the same destination as governance.
+security_workspace_resource_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-alz-security-weu/providers/Microsoft.OperationalInsights/workspaces/law-alz-security-weu"
+
+spoke_address_space                = ["10.20.0.0/16"]
+workload_address_prefixes           = ["10.20.1.0/24"]
+private_endpoint_address_prefixes   = ["10.20.2.0/24"]
+
+# Optional: override the default project tags with the approved team labels.
+
+# Optional temporary VM for private network and managed-identity verification.
+# Review the compute/disk/diagnostics cost before enabling, then disable after testing.
+enable_validation_vm = false
+
+# Optional OIDC read-only proof; enable only after creating the reviewed repository
+# and configuring the oidc-readonly GitHub environment and main-branch restriction.
+# github_oidc_repository = "your-github-owner/enterprise-azure-secure-landing-zone"
+# validation_vm_size = "Standard_B2ats_v2" # Review subscription availability and billing.
+# validation_vm_zone = "1" # Optional explicit placement if other zones are restricted.
+# validation_vm_ssh_public_key = "ssh-rsa ..." # Supply only the public key when enabled.

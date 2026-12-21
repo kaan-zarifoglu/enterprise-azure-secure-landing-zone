@@ -1,0 +1,19 @@
+T-04 / T-06 - Private workload runtime validation
+Date: 2026-12-20
+Source: operator-supplied Azure managed boot diagnostics, cloud-init final stage.
+Extracted from the actual serial log; duplicate cloud-init echoes omitted.
+Storage account name redacted; unrelated boot output omitted.
+Client private IP (deployment output): 10.20.1.4
+Endpoint private IP: 10.20.2.4
+
+ALZ_VALIDATION: START private Blob Storage validation
+ALZ_VALIDATION: PASS DNS [REDACTED-STORAGE-ACCOUNT].blob.core.windows.net -> 10.20.2.4
+ALZ_VALIDATION: PASS TCP/443 reachable
+ALZ_VALIDATION: PASS TCP/80 connection timed out; consistent with deny rule
+ALZ_VALIDATION: PASS managed identity authenticated Blob List HTTP 200
+ALZ_VALIDATION: PASS Managed Identity write denied HTTP 403 (AuthorizationPermissionMismatch)
+ALZ_VALIDATION: COMPLETE all positive and negative client validation checks passed
+
+Scope: actual client-side private DNS, TCP connectivity and data-plane permissions.
+TCP/80 timeout is not by itself attribution to a specific NSG rule.
+External public access denial and NSG rule attribution are separate pending checks.
