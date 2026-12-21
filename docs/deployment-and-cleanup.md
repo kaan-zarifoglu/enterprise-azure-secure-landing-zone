@@ -56,5 +56,5 @@ If an operational root reports `403 AuthorizationFailure` before its resource pl
 - Verify resources against the intended lab subscription scopes. Never delete shared/pre-existing resources.
 - Check for residual disks, public IPs, storage, workspaces and paid security plans.
 - Remove project-specific role assignments, policies and hierarchy only after dependents are handled.
-- Retain the state backend until all dependent stacks have been cleaned up and state is securely retired or archived.
+- Retain the state backend until all dependent stacks have been cleaned up and state is securely retired or archived. If the optional state Blob diagnostic setting was enabled, disable it through a reviewed bootstrap plan before deleting the Security workspace; do not destroy the backend.
 - Verify remaining charges and inventories. Do not cancel a subscription as a substitute for a controlled teardown.

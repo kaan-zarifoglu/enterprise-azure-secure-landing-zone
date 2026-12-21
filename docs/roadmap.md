@@ -22,7 +22,7 @@ A task is complete only when its implementation and, where applicable, validatio
 - [x] Verify persisted governance remote state after adoption (T-08 blob evidence).
 - [x] Establish and verify separate state keys for all five operational roots (T-06 blob listing).
 - [ ] Establish and verify independently scoped deployment permissions/state access boundaries.
-- [ ] Verify local and GitHub CI validation for all implemented roots; bootstrap and governance local validation passed.
+- [x] Verify local and GitHub CI format and validation for all six implemented roots (T-14, hosted run 2 passed).
 
 ## Phase 03 — Governance and identity
 
@@ -93,7 +93,7 @@ A task is complete only when its implementation and, where applicable, validatio
 ## Phase 08 - Platform engineering and access hardening
 
 - [x] Run local format/validate across all six implemented roots (T-14).
-- [ ] Complete hosted GitHub CI remediation and promote the reviewed IaC security baseline to enforcement without blanket suppressions (T-14). First hosted run executed: format and secret gate passed, validate/lint failed, 10 advisory findings triaged. Cross-platform provider locking completed and diffs reviewed; hosted rerun, final disposition and enforcement pending.
+- [ ] Complete hosted GitHub CI remediation and promote the reviewed IaC security baseline to enforcement without blanket suppressions (T-14). Second hosted run passed all ten jobs following cross-platform locking and lint remediation; 10 advisory findings remain. Risk-based hardening and enforcing gate prepared locally (ADR-0006); owner review, hosted gate execution/negative test and live ACL verification pending. State logging requires cost approval.
 - [x] Design a separately scoped optional read-only GitHub OIDC proof and production deployment/state-network boundary (ADR-0005).
 - [ ] Configure the reviewed GitHub repository/environment and execute scoped federation test (T-15). Do not claim deployment, approval or remote-state access verification from a read-only proof.
 - [ ] Review executable deployment roles, protected approval and compatible state-network connectivity before any hosted Terraform apply; do not open the backend network to all clients.

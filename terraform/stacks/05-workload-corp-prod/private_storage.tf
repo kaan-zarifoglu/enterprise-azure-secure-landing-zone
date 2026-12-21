@@ -20,6 +20,9 @@ locals {
   storage_account_name = "stalzcorpprod${substr(sha256(lower(var.subscription_id)), 0, 8)}"
 }
 
+# EX-02: no trusted-service bypass for the private-only workload account.
+# See docs/decisions/0006-iac-security-gate.md for scope and expiry.
+#trivy:ignore:AZU-0010:exp:2027-01-21
 resource "azurerm_storage_account" "workload_data" {
   name                            = local.storage_account_name
   resource_group_name             = azurerm_resource_group.workload.name
@@ -34,6 +37,15 @@ resource "azurerm_storage_account" "workload_data" {
   default_to_oauth_authentication = true
   public_network_access_enabled   = false
   tags                            = var.tags
+
+  # Defence in depth: even if public access is later enabled, deny unmatched
+  # traffic and explicitly disallow inherited trusted-service exceptions.
+  network_rules {
+    default_action             = "Deny"
+    bypass                     = ["None"]
+    ip_rules                   = []
+    virtual_network_subnet_ids = []
+  }
 }
 
 resource "azurerm_storage_container" "workload_data" {

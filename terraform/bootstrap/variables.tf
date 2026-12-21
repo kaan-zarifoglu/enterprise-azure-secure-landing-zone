@@ -36,3 +36,17 @@ variable "allowed_client_ipv4" {
     error_message = "Replace the documentation address with your current public IPv4 address."
   }
 }
+
+# Opt in only after Security workspace deployment and ingestion cost review.
+variable "security_workspace_resource_id" {
+  description = "ARM ID of the existing Security workspace for state Blob diagnostics; null leaves logging disabled until approved."
+  type        = string
+  default     = null
+
+  validation {
+    condition = var.security_workspace_resource_id == null ? true : can(regex("(?i)^/subscriptions/[0-9a-f-]{36}/resourceGroups/rg-alz-security-weu/providers/Microsoft\\.OperationalInsights/workspaces/law-alz-security-weu$", var.security_workspace_resource_id)) && !startswith(
+      lower(var.security_workspace_resource_id), "/subscriptions/${lower(var.subscription_id)}/"
+    )
+    error_message = "Provide the existing project Security workspace ARM ID in a separate subscription, or leave null."
+  }
+}

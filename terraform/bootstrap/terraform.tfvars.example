@@ -5,3 +5,6 @@ location        = "westeurope" # Example only; confirm approved region.
 resource_group_name  = "rg-alz-tfstate-weu"
 storage_account_name = "replacewithstateaccount"
 allowed_client_ipv4  = "203.0.113.10" # Documentation address: replace with your actual public IPv4.
+
+# Optional, after Security workspace deployment and explicit ingestion cost approval.
+# security_workspace_resource_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-alz-security-weu/providers/Microsoft.OperationalInsights/workspaces/law-alz-security-weu"

@@ -18,6 +18,9 @@ resource "azurerm_resource_group" "state" {
 
 }
 
+# EX-01: no trusted-service bypass for the IP-restricted state backend.
+# See docs/decisions/0006-iac-security-gate.md for scope and expiry.
+#trivy:ignore:AZU-0010:exp:2027-01-21
 resource "azurerm_storage_account" "state" {
   name                            = var.storage_account_name
   resource_group_name             = azurerm_resource_group.state.name
