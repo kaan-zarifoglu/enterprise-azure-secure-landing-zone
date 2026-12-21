@@ -9,8 +9,13 @@ variable "subscription_id" {
 }
 
 variable "location" {
-  description = "Approved Azure region for regional resources."
+  description = "Approved workload region enforced by the Allowed Locations policy."
   type        = string
+
+  validation {
+    condition     = var.location == "westeurope"
+    error_message = "The reviewed lab policy permits westeurope only. Review the governance design before changing this region."
+  }
 }
 
 variable "security_workspace_resource_id" {

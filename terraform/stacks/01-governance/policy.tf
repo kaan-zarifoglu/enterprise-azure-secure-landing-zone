@@ -8,7 +8,7 @@ resource "azurerm_management_group_policy_assignment" "allowed_locations" {
 
   parameters = jsonencode({
     listOfAllowedLocations = {
-      value = ["westeurope"]
+      value = [var.location]
     }
     effect = {
       value = "Deny"

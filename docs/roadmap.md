@@ -93,7 +93,7 @@ A task is complete only when its implementation and, where applicable, validatio
 ## Phase 08 - Platform engineering and access hardening
 
 - [x] Run local format/validate across all six implemented roots (T-14).
-- [ ] Execute hosted GitHub CI, TFLint, secret gate and advisory IaC security scan; review actual findings and promote the reviewed security baseline to enforcement without blanket suppressions (T-14).
+- [ ] Complete hosted GitHub CI remediation and promote the reviewed IaC security baseline to enforcement without blanket suppressions (T-14). First hosted run executed: format and secret gate passed, validate/lint failed, 10 advisory findings triaged. Cross-platform provider locking completed and diffs reviewed; hosted rerun, final disposition and enforcement pending.
 - [x] Design a separately scoped optional read-only GitHub OIDC proof and production deployment/state-network boundary (ADR-0005).
 - [ ] Configure the reviewed GitHub repository/environment and execute scoped federation test (T-15). Do not claim deployment, approval or remote-state access verification from a read-only proof.
 - [ ] Review executable deployment roles, protected approval and compatible state-network connectivity before any hosted Terraform apply; do not open the backend network to all clients.
