@@ -98,7 +98,7 @@ A task is complete only when its implementation and, where applicable, validatio
 - [x] Configure the reviewed GitHub repository/environment and execute scoped federation test (T-15). Hosted OIDC login and allowed/denied ARM reads passed; scoped Reader assignment and screenshots reviewed, repeat no-change plan reported. Do not claim deployment, approval or remote-state access verification from a read-only proof.
 - [ ] Review executable deployment roles, protected approval and compatible state-network connectivity before any hosted Terraform apply; do not open the backend network to all clients.
 - [ ] Review deployment identity versus state-access boundaries, including separate containers/identities and safe migration if implemented.
-- [ ] Expand least-privilege administrative delegation and review temporary privileges; document PIM/Conditional Access license and emergency-access prerequisites before changes.
+- [ ] Expand least-privilege administrative delegation and review temporary privileges; document PIM/Conditional Access license and emergency-access prerequisites before changes. Read-only operator inventory script prepared following the observed elevated-access warning (R-01); live results and recovery-path review pending.
 - [ ] Establish a cost budget/alert and a resource cleanup inventory; verify budget alerts are notifications, not a hard spending cap.
 - [ ] Review optional enterprise extensions (Firewall and inspected egress, subscription vending, multi-region resilience) against business requirements and cost. Keep them out of the verified lab scope unless implemented and tested.
 
