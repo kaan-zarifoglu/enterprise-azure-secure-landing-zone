@@ -2,6 +2,8 @@
 
 **Status:** Operational monitoring verified on 2026-12-19; separate security workspace and Defender recommendation ingestion verified on 2026-12-20 (T-05). Sentinel and additional security sources remain optional extensions.
 
+**Detailed architecture:** [Central security monitoring and SOC trust boundaries](diagrams/04-central-security-monitoring.png), including the T-12 Blob telemetry and T-13 scoped SOC access.
+
 ```mermaid
 flowchart TD
     P["Platform subscriptions"] --> A["Activity Log export"]

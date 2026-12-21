@@ -4,9 +4,11 @@
 
 **Provider scope:** sub-platform-management.
 
-## Next action
+## Current operating boundary
 
-Implement operational monitoring workspace and configuration; export the workspace ID for approved diagnostic settings.
+Maintain the operational monitoring workspace and four approved subscription
+diagnostic settings. Use the existing workspace output for reviewed sources;
+do not include private Sandbox or add chargeable telemetry without approval.
 
 ## Proposed implementation - 2026-12-19
 

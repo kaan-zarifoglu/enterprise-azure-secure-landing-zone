@@ -3,7 +3,7 @@
 **Control:** CTRL-07  
 **Requirement:** SEC-07  
 **Date:** 2026-12-18  
-**Status:** Pass - positive and negative deployment tests and inherited enforcement verified. Cleanup confirmation pending.
+**Status:** Pass - positive and negative deployment tests and inherited enforcement verified. Earlier disposable project test group absent in later T-17 inventory.
 
 ## Design and scope
 

@@ -1,7 +1,7 @@
 # T-12 - Blob Service Security Logging and Detection
 
 **Controls:** CTRL-02, CTRL-05  
-**Status:** Passed - diagnostic audit/remediation, fresh client operations, central resource-specific Blob log ingestion and scoped denied-write detection verified. Repeat-compute cleanup confirmation pending.
+**Status:** Passed - diagnostic audit/remediation, fresh client operations, central resource-specific Blob log ingestion and scoped denied-write detection verified. Later T-17 inventory confirmed the absence of named validation compute/NIC and managed disks.
 
 ## Design
 

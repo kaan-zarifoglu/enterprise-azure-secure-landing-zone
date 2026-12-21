@@ -1,12 +1,21 @@
 # Corporate Workload
 
-**Status:** Spoke foundation and bidirectional peerings verified on 2026-12-20; NSGs, endpoint policies, private Storage dependency and scoped workload identity applied per operator. Optional temporary validation client prepared; actual traffic and data-plane tests pending.
+**Status:** Spoke, connected peerings, subnet NSGs, Private DNS, private Blob
+Storage, container-scoped managed identity and Blob diagnostics implemented.
+Historical private HTTPS/Blob list, write denial and workload NSG decisions
+verified (T-04/T-06/T-12); current Storage ACL and subnet/NSG configuration
+confirmed by operator-provided 21-check ARM readback. The temporary validation
+client was removed and T-17 confirmed expected compute/disk residue absence.
+Separate read-only GitHub OIDC identity and allowed/denied ARM reads verified
+(T-15); deployment/state authorisation was not tested.
 
 **Provider scope:** sub-workload-corp-prod.
 
-## Next action
+## Current operating boundary
 
-Implement representative workload, spoke networking, peering, private PaaS access and narrowly scoped workload identity permissions.
+Retain the private PaaS and scoped identities; use reviewed IaC changes and
+approved tests. Do not redeploy the temporary validation client or a paid
+network service simply to repeat historical evidence.
 
 ## Proposed first deployment - 2026-12-20
 
@@ -42,7 +51,7 @@ The operator successfully registered Microsoft.ManagedIdentity in Corp after an 
 
 ## Optional private validation client
 
-`validation_vm.tf` defines a short-lived Ubuntu Linux VM and one private NIC; `enable_validation_vm` is false by default. Review VM SKU, disk and diagnostics costs before enabling. Supply only an OpenSSH public key in ignored inputs; the VM has password authentication disabled, no public IP and no inbound SSH allowance. The pre-created user-assigned managed identity is attached after its container-scoped Reader role assignment. A cloud-init script uses Azure-provided DNS, IMDS and HTTPS Blob REST requests, without downloading packages or requiring Internet egress. It waits for RBAC propagation, emits only sanitised outcome lines to boot diagnostics and never logs an access token. The port-80 timeout is consistent with the deny rule but should be corroborated by Network Watcher for rule attribution. A write unexpectedly succeeding is a failed test and may leave a harmless non-overwriting canary blob; clean it up with separately authorised access. Terraform formatting, configuration validation and Python syntax checks passed; no runtime VM deployment or access test is claimed. Disable the optional VM after collecting evidence and review only VM/NIC deletion; retain the landing zone resources.
+`validation_vm.tf` defines a short-lived Ubuntu Linux VM and one private NIC; `enable_validation_vm` is false by default. Review VM SKU, disk and diagnostics costs before enabling. Supply only an OpenSSH public key in ignored inputs; the VM has password authentication disabled, no public IP and no inbound SSH allowance. The pre-created user-assigned managed identity is attached after its container-scoped Reader role assignment. A cloud-init script uses Azure-provided DNS, IMDS and HTTPS Blob REST requests, without downloading packages or requiring Internet egress. It waits for RBAC propagation, emits only sanitised outcome lines to boot diagnostics and never logs an access token. The port-80 timeout is consistent with the deny rule but should be corroborated by Network Watcher for rule attribution. A write unexpectedly succeeding is a failed test and may leave a harmless non-overwriting canary blob; clean it up with separately authorised access. At preparation time, Terraform formatting, configuration validation and Python syntax checks passed. The subsequently deployed temporary client demonstrated the private path and scoped identity outcomes (T-04/T-06/T-12); current T-17 inventory confirms expected residues are absent. Disable the optional VM after collecting evidence and review only VM/NIC deletion; retain the landing zone resources.
 
 ## Files
 

@@ -4,9 +4,12 @@
 
 **Provider scope:** sub-platform-security.
 
-## Next action
+## Current operating boundary
 
-Implement security monitoring destination and reviewed Defender settings. Enable optional Sentinel only if justified by tests and costs.
+Maintain the dedicated security workspace, Corp Defender export, workload Blob
+telemetry and workspace-scoped SOC access (T-05/T-12/T-13). Sentinel and additional
+paid Defender workload protection remain optional design extensions requiring
+explicit cost and test approval.
 
 ## Proposed security workspace - 2026-12-19
 

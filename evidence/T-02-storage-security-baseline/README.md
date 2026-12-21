@@ -3,7 +3,7 @@
 **Control:** CTRL-02  
 **Requirement:** SEC-02  
 **Date:** 2026-12-18  
-**Status:** Pass - initiative and assignment independently verified, compliant storage provisioning succeeded and both negative enforcement tests passed. Cleanup and follow-up Terraform plan confirmation pending.
+**Status:** Pass - initiative and assignment independently verified, compliant storage provisioning succeeded and both negative enforcement tests passed. Earlier disposable test group absent in later T-17 inventory; T-02-specific repeat plan not separately captured.
 
 ## Architecture and design
 

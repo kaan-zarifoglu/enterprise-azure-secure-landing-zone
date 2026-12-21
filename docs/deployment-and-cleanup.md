@@ -1,6 +1,9 @@
 # Deployment and Cleanup Guide
 
-**Status:** Draft runbook. Bootstrap is deployed, the governance remote backend is initialised, and governance adoption has passed post-import reconciliation and state persistence verification. See the stack-specific procedures. Other roots remain scaffolds. Do not apply unreviewed plans.
+**Status:** Lab runbook, reviewed against the implemented six-root baseline on
+2026-12-21. Bootstrap, governance, management, security, connectivity and
+Corp workload are implemented; verification scope is recorded in the
+[evidence register](../evidence/README.md). Do not apply unreviewed plans.
 
 ## Prerequisites
 
@@ -50,6 +53,11 @@ The bootstrap root initially has no remote backend declaration. Protect its init
 If an operational root reports `403 AuthorizationFailure` before its resource plan is produced, first distinguish backend network/data-plane access from Azure resource-management permissions using `terraform state list`. Check the approved client public IPv4 against the account's network rules. If the workstation IP has changed, update the ignored bootstrap `terraform.tfvars`, review a bootstrap plan containing only the expected IP rule update, and apply that reviewed change before retrying the operational root. Do not enable unrestricted public access or shared-key authentication as a workaround. See the [operational incident record](../evidence/T-08-terraform-governance-adoption/bootstrap-deployment-and-backend.md).
 
 ## Cleanup
+
+The 2026-12-21 [cost and residue inventory](../evidence/T-17-cost-governance/README.md)
+found no expected validation compute/disk residues and reviewed the four
+dedicated project subscription costs. The baseline stays in place for now;
+private Sandbox is excluded and no teardown approval is inferred.
 
 - Enable optional paid services only for an agreed test window and collect evidence before teardown.
 - Review destroy plans in reverse dependency order; remove locks and dependencies deliberately. The adopted governance hierarchy and membership are protected by `prevent_destroy`; do not treat them as ordinary throwaway workload resources.

@@ -8,15 +8,31 @@ This repository is a learning portfolio for an authorised, isolated Azure lab, n
 - Sanitize evidence before publication. Do not expose personal or real tenant details.
 - If a credential is exposed, revoke or rotate it immediately and review affected access.
 
-Before external publication, choose an appropriate licence and establish a suitable vulnerability reporting channel.
+The [MIT licence](LICENSE) covers author-owned code and original documentation;
+third-party material is described in the [notice](NOTICE.md).
+For a suspected vulnerability or leaked identifier, use the repository owner's
+private GitHub vulnerability reporting feature if available, or contact the
+owner privately. Do not post credentials, tenant IDs, state content or raw
+logs in public issues. This lab has no production vulnerability-response SLA.
 
 ## Private repository release gate
 
-The initial repository is intended for private review. On 2026-12-21, the candidate text files were checked for known lab identifiers and credential patterns, and the 57 evidence screenshots were visually reviewed. Additional identifying details were masked; original screenshots remain local in the ignored `evidence/raw/` directory. Automated image OCR was not successful, so the visual review is not an exhaustive secret-detection guarantee.
+The initial repository is intended for private review. On 2026-12-21 the
+candidate text, seven local commits, 61 evidence screenshots, six diagram
+exports and 67 discovered GitHub Actions job logs were reviewed with the
+scoped methods documented in the [publication review](docs/publication-review.md).
+Original/raw evidence stays outside Git. Offline OCR complemented visual
+review and manual inspection of flagged or unreadable files. Pattern-based
+checks do not guarantee the absence of all secrets or private information.
 
 Before public release:
 
 - Confirm the staged file list excludes state, real variable files, backend configuration, private keys and raw evidence.
-- Review hosted CI and secret-scanner results, recheck all new evidence and the complete Git history.
-- Review the temporary tenant-level elevated access warning visible in some historical IAM screenshots; determine whether elevated access is still required and remove it when safe. The screenshots do not prove that elevated access has been removed.
-- Reconcile diagrams, remaining validation tasks, lab cost/cleanup and licensing with the roadmap.
+- Run hosted CI and secret scanning after the final private commit. Recheck
+  changed evidence, history, available workflow logs and repository settings.
+- The lab owner explicitly retained the elevated operator grants; their
+  risk remains documented in T-16 and R-01. No privilege remediation or
+  production-ready identity claim is made.
+- Confirm final diagrams, validation limits, cost/cleanup decision, licence and
+  publication review against the roadmap. Public visibility requires a separate
+  owner decision.

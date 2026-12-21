@@ -2,7 +2,7 @@
 
 **Control:** CTRL-05  
 **Requirement:** SEC-05  
-**Status:** Pass - operational Activity Log pipeline across four approved subscriptions and Defender for Cloud recommendation export to the separate Security workspace verified. Disposable test-group cleanup and further security monitoring extensions remain pending.
+**Status:** Pass - operational Activity Log pipeline across four approved subscriptions and Defender for Cloud recommendation export to the separate Security workspace verified. Earlier disposable test groups absent in later T-17 inventory; extended Blob logging verified in T-12. Additional security monitoring extensions remain design-only.
 
 ## Operational monitoring foundation - 2026-12-19
 

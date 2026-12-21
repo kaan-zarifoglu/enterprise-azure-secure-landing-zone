@@ -2,7 +2,7 @@
 
 **Control:** CTRL-06  
 **Requirement:** SEC-06  
-**Status:** Hub/spoke foundations and Connected peerings verified. Actual client TCP/443 connection succeeded and TCP/80 timed out; Network Watcher confirmed the intended workload NSG allow, outbound deny and inbound SSH deny rules. Remaining independent subnet/endpoint NSG configuration captures pending.
+**Status:** Pass for the tested network path and current Corp configuration. Hub/spoke foundations and Connected peerings verified. Actual client TCP/443 connection succeeded and TCP/80 timed out; Network Watcher confirmed the intended workload NSG allow, outbound deny and simulated inbound SSH deny rules. Operator-provided live ARM readback passed all 21 combined T-06/T-14 checks, including both subnet NSG associations, exact custom rules, disabled default outbound access and endpoint NSG policies. Independent endpoint runtime enforcement and broader effective routes remain untested.
 
 ## Hub foundation - 2026-12-20
 
@@ -62,4 +62,30 @@ Independently reviewed the operator's [IP flow verification screenshot](10-ip-fl
 | Outbound `10.20.1.4:49152` to `10.20.2.4:80` | Deny | `Deny-All-Outbound` |
 | Inbound `10.10.1.4:49152` to `10.20.1.4:22` | Deny | `Deny-All-Inbound` |
 
-The first two evaluations corroborate the observed client connection outcomes. The third is a simulated rule evaluation, not an actual connection from a deployed Hub VM. These tests target the validation VM and its workload NSG, not an independent evaluation of the remote private endpoint subnet NSG. Remaining subnet/NSG configuration captures and any broader route/lateral tests should be explicitly scoped. The screenshot includes a local username/path; redact those before public publication.
+The first two evaluations corroborate the observed client connection outcomes. The third is a simulated rule evaluation, not an actual connection from a deployed Hub VM. These tests target the validation VM and its workload NSG, not an independent evaluation of the remote private endpoint subnet NSG. Remaining subnet/NSG configuration captures and any broader route/lateral tests should be explicitly scoped. The screenshot originally required local username/path redaction; the current committed image was visually rechecked on 2026-12-21 and the personal path prefix is masked.
+
+## Final configuration readback preparation - 2026-12-21
+
+The read-only `scripts/Get-CorpSecurityConfiguration.ps1` checks both subnet
+CIDRs, exact associated NSGs, disabled default outbound access, private endpoint
+NSG policy setting, custom rule count and rule properties. It also checks
+the T-14 workload Storage ACL configuration. Mocked expected, drift and failed
+query scenarios passed; live readback and sanitised output remain pending.
+Configuration readback does not establish a new runtime test or independently
+demonstrate endpoint enforcement. The removed validation VM is not redeployed.
+
+## Live configuration readback - 2026-12-21
+
+The operator ran the read-only script in the authenticated Azure CLI session
+and supplied the [sanitised transcript](11-corp-security-configuration.txt).
+All 21 checks passed (14 network configuration checks and seven Storage
+security checks). The reviewed result confirms both CIDRs, exact NSG associations,
+disabled default outbound access, enabled endpoint NSG-specific network
+policies, three expected workload custom rules and two expected private endpoint
+custom rules, with matching rule properties and priorities. This is live
+management-plane configuration evidence supplied by the operator and reviewed
+against the script and Terraform baseline; the assistant did not independently
+execute the Azure CLI session. This closes the missing configuration verification
+scope, not additional data-plane, route, RBAC or endpoint enforcement tests.
+No new VM or resource change was required. T-04 and the historical T-06 runtime
+and Network Watcher results remain separately scoped.

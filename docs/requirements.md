@@ -1,6 +1,6 @@
 # Business and Security Requirements
 
-**Status:** Draft for review  
+**Status:** Reviewed fictional lab requirements; acceptance and remaining gaps are tracked in the control matrix.
 **Scenario:** Fictional mid-sized company migrating internal business applications to Azure.
 
 ## Business context
@@ -33,17 +33,23 @@ The organisation needs a centrally governed cloud platform that enables applicat
 
 ## Scope boundaries
 
-- One Entra tenant, four platform/workload lab subscriptions and one additional Sandbox subscription.
+- One Entra tenant, four in-scope platform/workload lab subscriptions. The existing private Sandbox subscription is shown only in hierarchy/association evidence; its resources, entitlement inventory and budget are out of operational project scope.
 - Representative workload and non-sensitive sample data only.
 - Conditional Access, PIM and paid security features subject to licensing and explicit review.
 - Hybrid networking, formal compliance certification, multi-region resilience, and subscription vending are enterprise extensions, not verified lab capabilities.
 
-## Outstanding decisions
+## Decisions and constraints
 
-- Confirm subscription and management-group permissions.
-- Choose approved region(s), deployment naming, tagging and IP address plan.
-- Select representative workload and protected PaaS service.
-- Review optional Firewall/Sentinel costs and test window.
-- Define operator roles and evidence sanitisation.
+- Four dedicated operational subscription scopes and five hierarchy placements
+  reviewed; private Sandbox excluded. The main operator's retained elevated
+  roles are a documented limitation, not an enterprise permission model.
+- West Europe, project naming/tagging and hub/spoke IP plan selected and applied.
+- Representative workload: private Blob Storage with container-scoped
+  managed identity and historical short-lived validation client.
+- Firewall/Sentinel remain optional, cost-reviewed design extensions rather than
+  deployment requirements. Additional licensing or resources require approval.
+- Operator/scoped delegation, evidence hygiene and proposed enterprise
+  responsibilities are documented; formal organisational risk acceptance and
+  production handover remain outside this lab.
 
 Next: [Security control matrix](security-control-matrix.md).

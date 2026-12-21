@@ -2,7 +2,7 @@
 
 **Control:** CTRL-04  
 **Requirement:** SEC-04  
-**Status:** Private client runtime checks passed (DNS, HTTPS, authenticated Blob List and denied write). Storage security configuration and denied external CLI attempt verified; network-vs-identity isolation limitations documented. Temporary VM and NIC removed per operator; residual disk inventory check pending.
+**Status:** Private client runtime checks passed (DNS, HTTPS, authenticated Blob List and denied write). Storage security configuration and denied external CLI attempt verified; network-vs-identity isolation limitations documented. Temporary VM and NIC removed per operator; T-17 inventory confirmed no named validation VM/NIC or managed disks and the retained Corp NIC belongs to the private endpoint.
 
 Deploy a StorageV2 dependency in the Corp workload subscription with public network access, anonymous blob access and shared-key authentication disabled, and secure transport enabled. Create a Blob private endpoint in the dedicated endpoint subnet. The shared `privatelink.blob.core.windows.net` zone is owned by Connectivity and linked to both Hub and Corp; the private endpoint DNS zone group manages its record. Workload traffic to the endpoint is limited to HTTPS by the subnet NSGs. The separate workload identity will receive only required data-plane permissions. No private access or DNS resolution is claimed before deployment and testing.
 
@@ -30,7 +30,7 @@ The operator selected Standard_D2ls_v6 in zone 1 in the ignored local configurat
 
 Reviewed the operator-provided managed serial boot log. Cloud-init ran the validation script to completion. The normal Blob hostname resolved exclusively to `10.20.2.4`, TCP/443 connected, TCP/80 timed out, the workload managed identity successfully listed the private container (HTTP 200), and its harmless conditional write was denied (HTTP 403 `AuthorizationPermissionMismatch`). These are observed client-side results, not merely planned configuration. See the [sanitised runtime excerpt](01-runtime-validation.txt). The full boot log is deliberately excluded. TCP/80 timeout is consistent with the deny rule but does not independently attribute the block to a specific NSG. An external public access attempt and independent control configuration evidence are still required; no broad public access denial is claimed from the private-client test alone.
 
-The operator's [filtered runtime screenshot](02-runtime-validation.png) was also independently reviewed and matches all seven status messages in the text excerpt. It contains no access token, key, GUID or raw boot log. Before public publication, redact the visible local username/path and globally unique storage account hostname; the text excerpt already removes the storage account name.
+The operator's [filtered runtime screenshot](02-runtime-validation.png) was also independently reviewed and matches all seven status messages in the text excerpt. It contains no access token, key, GUID or raw boot log. Final 2026-12-21 publication review visually confirmed that the local username/path and globally unique storage account hostname are masked in the current screenshot; the text excerpt also omits that account name.
 
 ## Storage configuration and external access verification - 2026-12-20
 

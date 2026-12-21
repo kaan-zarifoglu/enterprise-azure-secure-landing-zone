@@ -2,6 +2,8 @@
 
 **Status:** Bootstrap deployed; all five operational stack state keys verified. State keys share the existing private container and operator role; independent deployment identity/state authorization boundaries are not yet implemented.
 
+**Detailed architecture:** [Current DevSecOps, OIDC and state boundaries](diagrams/05-devsecops-oidc-state.png) and [enterprise target (not deployed)](diagrams/06-enterprise-target.png).
+
 ## State and access boundaries
 
 ```mermaid

@@ -1,0 +1,17 @@
+Date: 2026-12-21
+Source: Operator-provided live PowerShell output
+Command: ./scripts/New-LabCostBudgets.ps1 -VerifyOnly
+Scope: Four dedicated project subscriptions; private Sandbox excluded.
+Sanitisation: Local console prompt/path omitted; no identifiers or recipients.
+
+ALZ_BUDGET_VERIFY: START - read-only, four project subscriptions only
+
+Subscription              Budget Currency Period  ActualAlerts Expiry     Result
+------------              ------ -------- ------  ------------ ------     ------
+sub-platform-connectivity    5.0 EUR      Monthly 50,80,100    2027-11-30 PASS
+sub-platform-management      5.0 EUR      Monthly 50,80,100    2027-11-30 PASS
+sub-platform-security        5.0 EUR      Monthly 50,80,100    2027-11-30 PASS
+sub-workload-corp-prod      10.0 EUR      Monthly 50,80,100    2027-11-30 PASS
+
+ALZ_BUDGET_VERIFY: PASS all four expected monthly budget amounts and enabled email alert thresholds verified.
+Sandbox excluded. Recipient addresses omitted. No changes made. Budget alerts do not stop consumption; delivery not tested.

@@ -27,7 +27,7 @@ The [initial plan and deployment-attempt record](bootstrap-plan-review.md) prese
 | Recovery configuration | Blob and container soft delete enabled for seven days; blob versioning enabled | [Data protection](00c-state-recovery.png) |
 | Data-plane RBAC | Storage Blob Data Contributor assigned directly at the `tfstate` container ("This resource") | [Container IAM](00d-state-container-rbac.png) |
 
-These are configuration checks, not a negative access test or a recovery exercise. The backend remains a restricted public endpoint; a private endpoint and private runner are deferred enterprise enhancements. The IAM screenshot also displays a tenant-level elevated-access warning. Review and remove unneeded temporary elevation once the required governance operations are complete; the container-scoped assignment alone does not establish least privilege for the operator's entire tenant. Redact the remaining operator display name from the IAM image before publishing the repository.
+These are configuration checks, not a negative access test or a recovery exercise. The backend remains a restricted public endpoint; a private endpoint and private runner are deferred enterprise enhancements. The IAM screenshot also displays a tenant-level elevated-access warning. Review and remove unneeded temporary elevation once the required governance operations are complete; the container-scoped assignment alone does not establish least privilege for the operator's entire tenant. Final 2026-12-21 publication review visually confirmed the operator display name and identifier are masked in the current committed IAM image.
 
 ## Governance backend initialisation
 

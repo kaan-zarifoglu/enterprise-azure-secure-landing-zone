@@ -1,0 +1,23 @@
+Date: 2026-12-21
+Source: Operator-provided Azure Cost Analysis screenshot (December 2026, billing account subscription view)
+Scope: Four project subscriptions only; private Sandbox excluded.
+Sanitisation: Transcribed project amounts only. Personal/billing identifiers,
+subscription IDs, aggregate billing-account total and private Sandbox values omitted.
+The original screenshot is not included in this repository.
+
+Subscription                Displayed December-to-date cost (EUR)
+--------------------------  -----------------------------------
+sub-platform-connectivity   0.02
+sub-platform-management     <0.01
+sub-platform-security       0.00
+sub-workload-corp-prod       0.29
+
+Approximate total: EUR 0.31 based on the displayed rounded project rows.
+This is the currently displayed period-to-date cost, not a full-month
+forecast or final invoice. Displayed amounts are rounded and billing data
+may lag consumption; exact unrounded project total is not established.
+
+Review decision: No additional paid resources or deletion proposed from
+this snapshot. Retain the existing implemented portfolio baseline for the
+time being; any later resource change or teardown requires scoped review
+and explicit owner approval. Actual budget alert delivery remains untested.

@@ -16,6 +16,8 @@ For a true deployment path, design separate credentials per deployment root/team
 
 Use a private, controlled runner with approved state endpoint/Private DNS connectivity, or a separately reviewed static-egress design. Restrict its trusted code, credentials and environment, use approval-gated plan/apply and monitor execution. Avoid persistent self-hosted runners exposed to untrusted public pull requests. A state migration would require a maintenance window, reviewed target containers and RBAC, verified backup/recovery, checked state migration, no-change plans and rollback procedures. No existing state key is moved by the read-only lab proof.
 
+See the [reviewed per-root deployment identity and state isolation design](../architecture/deployment-identity-and-state-design.md) for the actual resource ownership, cross-scope requirements and migration/approval prerequisites.
+
 ## Verification
 
 See [T-15](../../evidence/T-15-github-oidc/README.md). OIDC auth to a scoped ARM read operation is an authentication/least-privilege demonstration, not production deployment CI/CD, state isolation or private-runner verification.

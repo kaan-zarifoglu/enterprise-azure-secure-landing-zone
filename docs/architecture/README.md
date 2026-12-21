@@ -1,29 +1,40 @@
 # Architecture Overview
 
-**Status:** Hierarchy verified, Terraform state foundation deployed and governance backend initialised. Other architecture views remain proposed; update diagrams as implementation progresses.
+**Status:** Lab architecture snapshot as of 2026-12-21. The hierarchy, networking,
+monitoring, private workload, static CI and scoped OIDC proof are implemented;
+individual verification scope and limitations are tracked in the evidence register.
+The enterprise deployment and state-isolation target remains design only.
+
+![Platform overview](diagrams/01-platform-overview.png)
+
+The [Azure Architecture Pack](diagrams/README.md) contains six editable Lucid
+views with repository-native PNG exports, including explicit lab/target separation.
 
 ## Architecture views
 
 - [Management group and subscription hierarchy](management-groups.md)
 - [Network and private connectivity architecture](network-topology.md)
 - [Terraform state backend architecture](state-backend.md)
+- [Enterprise deployment identity and state isolation design](deployment-identity-and-state-design.md)
+- [Enterprise extensions and cost/acceptance review](enterprise-extensions-review.md)
+- [Azure Policy lifecycle and exception governance](policy-lifecycle.md)
 - [Centralised monitoring architecture](monitoring.md)
 - [Architecture decision records](../decisions/README.md)
 - [Threat and risk register](threat-and-risk-register.md)
-- [Editable diagram assets](diagrams/README.md)
+- [Architecture pack and editable diagram source](diagrams/README.md)
 
 ## Lab versus enterprise design
 
-| Capability | Proposed lab implementation | Enterprise extension |
+| Capability | Lab implementation / configuration | Enterprise extension |
 |---|---|---|
-| Resource organisation | Verified project hierarchy with four platform/workload subscriptions plus Sandbox | Automated subscription vending, additional archetypes |
-| Governance | Scoped management-group policies and RBAC | Policy lifecycle, exemptions, control reporting |
+| Resource organisation | Verified hierarchy with four in-scope platform/workload subscriptions plus an out-of-scope private Sandbox subscription (placement only) | Automated subscription vending, additional archetypes |
+| Governance | Scoped management-group policies and RBAC; staged policy rollout verified | Production exception approval and continuous control reporting (documented operating model) |
 | Connectivity | Hub/spoke, peering, NSGs, private DNS and private endpoints | Resilient hybrid connectivity, private DNS resolver, central inspection |
 | Management | Central operational monitoring workspace | Retention standards, multiregion operating model |
 | Security | Security subscription and log destination, selected posture features | SOC model, Sentinel automation, additional paid protection |
 | Workload | Private corporate workload with managed identity | Production and non-production subscriptions per workload |
-| Automation | Independent Terraform roots and validation-only CI | Federated deployment identity and approval-gated CI/CD |
-| Terraform state | Deployed state storage in the management subscription; governance backend initialised using Entra ID and IP-restricted access | Private endpoint, private runner and separate identity-level state boundaries |
+| Automation | Six Terraform roots, enforced static CI gates and independently scoped read-only OIDC validation | Federated deployment identity and approval-gated CI/CD |
+| Terraform state | Deployed state storage in the management subscription; five operational remote state keys using Entra ID and IP-restricted access, sharing one private container | Private endpoint, private runner and separate identity-level state boundaries |
 
 ## Preliminary IP address plan
 

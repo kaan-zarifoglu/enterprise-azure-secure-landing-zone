@@ -1,6 +1,6 @@
 # ADR-0004: Staged extension of workload storage guardrails
 
-**Status:** Accepted and verified through Audit compliance and both live Deny canary tests; follow-up plan pending  
+**Status:** Accepted and verified through Audit compliance, both live Deny canary tests and no-change follow-up plan (T-10).
 **Date:** 2026-12-20  
 **Requirements:** SEC-02, SEC-03, SEC-04
 

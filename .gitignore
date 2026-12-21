@@ -28,6 +28,7 @@ terraform.rc
 *.p12
 secrets/
 evidence/raw/
+docs/architecture/diagrams/source.local.md
 
 # Editor and OS
 .vscode/

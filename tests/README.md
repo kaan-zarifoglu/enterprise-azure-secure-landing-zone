@@ -19,6 +19,8 @@
 | T-13 | CTRL-03, CTRL-05 | Verify SOC group-based workspace-scoped log access with an authorised test user and confirm no broader management access. | Approved queries succeed under the narrow workspace role; unrelated workspace access/configuration write permissions are not granted; temporary membership removed. |
 | T-14 | CTRL-08, CTRL-09 | Validate every Terraform root, run lint and static security scans in credential-free CI, review actual findings and merge controls. | Format/validation and required gates pass; security findings individually evaluated, with documented scoped exceptions where necessary. |
 | T-15 | CTRL-03, CTRL-08 | Establish optional GitHub OIDC read-only federation, verify intended ARM resource-group read and authorization-specific denial at adjacent scope. | Approved workflow authenticates without a client secret and only queries its assigned RG; outside scope denied; no backend/data-plane grant or deployment. |
+| T-16 | CTRL-03, CTRL-09 | Inventory operator privileges; review recovery paths, remove only temporary root elevation and verify retained project/state access. | Root elevation removed; required scoped access retained. No unrelated role changes; residual privilege risks documented. |
+| T-17 | CTRL-08, CTRL-09 | Inventory resource groups, visible ARM resources, disks and budgets; review actual costs and approved budget thresholds and narrowly scoped cleanup. | Known resources and candidate residues identified, budget scope and alerts verified if configured, cleanup or explicit retention documented; no automatic deletion or claim of a hard cap. |
 
 For negative tests, use a harmless canary in an explicitly scoped disposable lab resource group, and clean it up promptly if a deployment unexpectedly succeeds.
 

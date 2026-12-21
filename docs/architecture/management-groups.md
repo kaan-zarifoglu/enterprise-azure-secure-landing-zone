@@ -2,6 +2,8 @@
 
 **Status:** Observed portal hierarchy as evidenced by T-01; eight management groups and five subscription associations subsequently adopted into Terraform, with a no-change follow-up plan (T-08).
 
+**Detailed architecture:** [Governance hierarchy and guardrails](diagrams/02-governance-hierarchy.png).
+
 ```mermaid
 flowchart TD
     R["Tenant Root"] --> E["Enterprise"]
@@ -25,7 +27,7 @@ flowchart TD
 | Platform Landing Zones | Shared platform services and access |
 | Workload Landing Zones | Workload-wide baseline |
 | Corp | Corporate workloads using central connectivity |
-| Sandbox | Separate sandbox-dev subscription for experimentation |
+| Sandbox | Existing private sandbox-dev subscription; hierarchy placement only, resource/cost/access inventory and cleanup outside project scope |
 
 Identity and Online management groups are potential future extensions, not part of the observed hierarchy.
 

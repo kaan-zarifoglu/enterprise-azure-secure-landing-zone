@@ -1,12 +1,17 @@
 # Connectivity
 
-**Status:** Hub resource group, VNet and shared-services subnet successfully applied on 2026-12-20 per operator transcript. Runtime configuration evidence and spoke/peering verification pending.
+**Status:** Hub, shared-services subnet, Blob Private DNS and Hub link are
+implemented. Bidirectional Corp peering and private Blob DNS resolution were
+verified in T-06/T-04. The hub's shared-services subnet is intentionally
+empty; Terraform does not deploy Firewall, Gateway, or DNS resolver.
 
 **Provider scope:** sub-platform-connectivity.
 
-## Next action
+## Current operating boundary
 
-Implement hub network, shared private DNS and approved connectivity. Optional Firewall requires explicit routing and a controlled test window.
+Maintain the hub network, shared Private DNS and reviewed peering. Optional
+Firewall requires explicit routing, cost approval and a controlled test window.
+See [network topology](../../../docs/architecture/network-topology.md).
 
 ## Initial implementation plan - 2026-12-20
 

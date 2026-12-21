@@ -1,6 +1,6 @@
 # ADR-0006: Risk-based IaC security gate and state telemetry
 
-**Status:** Accepted for lab CI; hosted High/Critical gate passed in run 3 and the negative regression passed in run 4. Direct ACL readback, state telemetry and required merge protection pending.
+**Status:** Accepted for lab CI; hosted High/Critical gate passed in run 3 and the negative regression passed in run 4. Workload ACL live ARM readback passed per operator (T-14); state telemetry and required merge protection pending.
 **Date:** 2026-12-21  
 **Requirements:** SEC-04, SEC-05, SEC-08, SEC-09, BR-05
 
@@ -20,7 +20,7 @@ The first two hosted Trivy configuration scans reported ten findings affecting t
 | ID | Exact resource / check | Rationale and compensating controls | Owner | Expiry |
 |---|---|---|---|---|
 | EX-01 | `terraform/bootstrap/main.tf` / `azurerm_storage_account.state` / AZU-0010 | Trusted service bypass is deliberately not required. State ingress is default Deny with only the approved operator IP, Entra-only access, container-scoped role, TLS and recovery controls (T-08). | Platform/security project owner | 2027-01-21 |
-| EX-02 | `terraform/stacks/05-workload-corp-prod/private_storage.tf` / `azurerm_storage_account.workload_data` / AZU-0010 | Intended private-only path (T-04). Public access disabled, explicit default Deny and no trusted service bypass; Entra-only access and scoped identity. New ACL configuration is not yet deployed. | Platform/security project owner | 2027-01-21 |
+| EX-02 | `terraform/stacks/05-workload-corp-prod/private_storage.tf` / `azurerm_storage_account.workload_data` / AZU-0010 | Intended private-only path (T-04). Public access disabled, explicit default Deny and no trusted service bypass; Entra-only access and scoped identity. Owner reported a no-change follow-up plan and live ARM readback passed; [T-14 transcript](../../evidence/T-06-network-segmentation/11-corp-security-configuration.txt). A fresh private data-plane test was not performed. | Platform/security project owner | 2027-01-21 |
 
 Inline Trivy ignores specify only the resource/check and expiry. Reassess upon architecture change or expiry; remove when no longer justified. An expired exception must not be extended without review. The operator pushed the reviewed exception configuration as commit `e00b3cd`; this is lab owner acceptance, not formal organisational risk sign-off. The gate must still detect other high/critical findings. No exceptions for AZU-0012 or unrelated resources.
 

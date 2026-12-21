@@ -1,7 +1,7 @@
 # T-14 - DevSecOps Static CI and Repository Security
 
 **Controls:** CTRL-08, CTRL-09  
-**Status:** Local formatting and validation passed for all six Terraform roots. Pass for static CI scope: hosted run 4 passed all eleven jobs including the real HIGH/CRITICAL gate and negative regression. Eight medium/low advisory findings remain. Direct ACL readback, state telemetry and merge protection remain pending separately.
+**Status:** Local formatting and validation passed for all six Terraform roots. Pass for static CI scope: hosted run 4 passed all eleven jobs including the real HIGH/CRITICAL gate and negative regression. Workload Storage ACL readback passed in the operator's live Azure CLI session on 2026-12-21. Eight medium/low advisory findings remain; state telemetry, merge protection and independent deployment/state permissions remain pending separately.
 
 ## Local checks - 2026-12-21
 
@@ -93,3 +93,26 @@ Added a scanner-only fixture outside the Terraform deployment roots and a second
 [Terraform CI run 4](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone/actions/runs/50865936400), commit `06e0dfc`: all eleven jobs passed. Independently reviewed the actual `iac-security-gate` job log. The real gate succeeded; its subsequent isolated fixture was scanned by Trivy 0.77.0 and returned one Critical failure, AZU-0012, with exit code 1. The script verified the status and exact finding and emitted `PASS: negative canary was rejected by the HIGH/CRITICAL gate (AZU-0012, exit code 1)`. Green CI is expected because rejection was the test's acceptance criterion. No Terraform plan/apply or Azure authentication occurred. This verifies scanner enforcement for the tested fixture, not repository merge protection or live cloud denial. Hosted T-14 static CI scope passed.
 
 Independently reviewed the operator's [negative gate screenshot](03-iac-security-gate-success.png). The successful job list, Critical AZU-0012 report and expected exit-code-1 PASS message are visible. Displayed resource names are synthetic fixture values; no actual Azure identifiers, secrets, tokens or local paths are visible. Suitable for the intended public evidence set after overall publication review.
+
+## Final configuration readback preparation
+
+The read-only `scripts/Get-CorpSecurityConfiguration.ps1` checks the current
+workload storage security settings and ACLs plus T-06 subnet/NSG configuration
+against the tracked baseline. Local mocked expected, drift and failed-query
+scenarios passed; live execution and sanitised output remain pending.
+Run it from the repository root in an authenticated operator session.
+Do not treat an inconclusive or failed check as a successful readback.
+No traffic is generated, no state is accessed and no Azure resource changes.
+
+## Live workload Storage configuration readback - 2026-12-21
+
+The operator supplied the [sanitised combined T-06/T-14 transcript](../T-06-network-segmentation/11-corp-security-configuration.txt).
+All 21 checks passed, including all seven Storage configuration checks:
+disabled public network access, disabled anonymous Blob and shared-key access,
+HTTPS-only with minimum TLS 1.2, default ACL Deny, bypass None and no returned
+IP/VNet/resource allow exceptions. The read-only script queried the specific
+project account via ARM. The assistant reviewed the supplied output against the
+tracked baseline; it did not independently run the live Azure CLI. The result
+closes the pending workload ACL configuration readback for ADR-0006, not a
+renewed private data-plane test, state telemetry test, or merge protection test.
+No state access or Azure resource changes occurred during readback.

@@ -1,6 +1,13 @@
 # Terraform Architecture
 
-Independent roots provide separate state keys and lifecycles; independent permission boundaries must be implemented explicitly. The bootstrap root has deployed the state-storage foundation, and the governance root has adopted the existing hierarchy using the Entra-authenticated backend. The post-import no-change result and persisted remote state have been verified. Other roots remain scaffolds.
+Independent roots provide separate state keys and lifecycles; independent permission
+boundaries must be implemented explicitly. The bootstrap foundation and five
+operational roots are implemented. The governance import and persisted state
+were verified, and separate keys were evidenced for all operational roots.
+All six roots passed static CI format and validation. Separate keys share a
+container and operator identity; independent deployment and state permissions
+are still design-only. Refer to the [evidence register](../evidence/README.md)
+for actual verification scope and limitations.
 
 | Root | Responsibility | Dependencies |
 |---|---|---|

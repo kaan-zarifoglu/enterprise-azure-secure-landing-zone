@@ -4,9 +4,19 @@
 
 **Provider scope:** Platform management anchor subscription.
 
-## Next action
+## Current policy boundary
 
-The initial Allowed Locations policy, two-rule Storage Security Baseline and Corp Reader delegation have been implemented and verified (T-02, T-03, T-07). The existing initiative was extended with public-network and shared-key Audit controls plus Private Link AuditIfNotExists. The definition and assignment scopes stay unchanged. After the reviewed 100% Audit compliance for the one evaluated workload resource, `storage_public_network_effect` and `storage_shared_key_effect` now default to Deny in code for the intended secure baseline. The Deny promotion plan, apply and independent enforcement tests remain pending. For new brownfield rollouts, explicitly select Audit for each input first and follow the compliance review in [ADR-0004](../../../docs/decisions/0004-staged-storage-guardrails.md) and [T-10](../../../evidence/T-10-extended-storage-baseline/README.md). Do not create duplicate management groups or manage the tenant root; review all changes before application.
+The Allowed Locations policy, Storage Security Baseline and Corp Reader delegation
+have been implemented and verified (T-02, T-03, T-07). Public-network and shared-key
+rules were staged in Audit and promoted to Deny, with positive/negative
+provisioning checks and no-change follow-up plan (T-10). Private Link remains
+AuditIfNotExists. Corp-scoped Public IP and RG project-tag Deny controls and
+the Blob diagnostics AuditIfNotExists are separately verified (T-11/T-12).
+For new brownfield rollouts, explicitly select Audit on applicable inputs first
+and follow the review in [ADR-0004](../../../docs/decisions/0004-staged-storage-guardrails.md),
+[T-10](../../../evidence/T-10-extended-storage-baseline/README.md) and the
+[policy lifecycle](../../../docs/architecture/policy-lifecycle.md). Do not create
+duplicate management groups or manage the tenant root.
 
 ## Brownfield adoption procedure
 

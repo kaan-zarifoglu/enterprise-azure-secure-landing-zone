@@ -1,6 +1,14 @@
 # Network and Private Connectivity
 
-**Status:** Conceptual design, not as-built.
+**Status:** Hub/spoke networking and private Blob access implemented. See the
+[as-built network and private PaaS view](diagrams/03-secure-network-private-paas.png)
+for the 2026-12-21 snapshot and historical test path. The earlier conceptual
+planning material below is retained for design context; optional services are not deployed.
+
+The [operator-provided live configuration readback](../../evidence/T-06-network-segmentation/11-corp-security-configuration.txt)
+confirmed both subnet NSG associations, exact custom rules, endpoint network
+policies, disabled default outbound access and workload Storage ACLs (21/21
+combined checks). This does not constitute a renewed traffic or effective-route test.
 
 ## Proposed IP plan and initial deployment - 2026-12-20
 
@@ -58,4 +66,5 @@ flowchart TD
 | Workload egress | Reviewed NSG/routing baseline; optional Azure Firewall and UDR |
 | Public access to protected PaaS | Disabled, tested from an unauthorised external vantage point |
 
-Add editable source and exported architecture diagrams here after detailed design. Final views should show service choices, subnet boundaries, log destinations, trust boundaries and verified flows.
+See the [architecture pack](diagrams/README.md) for the editable source and
+exported views of network boundaries, service choices, security controls and logged flows.
