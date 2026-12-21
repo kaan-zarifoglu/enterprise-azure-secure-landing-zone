@@ -1,7 +1,7 @@
 # T-14 - DevSecOps Static CI and Repository Security
 
 **Controls:** CTRL-08, CTRL-09  
-**Status:** Local formatting and validation passed for all six Terraform roots. Hosted run 2 passed all ten jobs; cross-platform provider locking and lint remediation verified. IaC findings remain advisory and the enforcing baseline is pending.
+**Status:** Local formatting and validation passed for all six Terraform roots. Hosted run 3 passed all eleven jobs including the enforcing HIGH/CRITICAL gate. Eight medium/low advisory findings remain. Negative gate test, live ACL and merge protection pending.
 
 ## Local checks - 2026-12-21
 
@@ -73,3 +73,17 @@ Independently reviewed the operator's [hosted pipeline screenshot](02-github-act
 ## Risk-based IaC hardening preparation - 2026-12-21
 
 Prepared [ADR-0006](../../docs/decisions/0006-iac-security-gate.md), an explicit workload default-deny network ACL and an independent HIGH/CRITICAL Trivy gate while retaining the all-severity advisory inventory. Two resource-specific, expiring AZU-0010 exceptions are proposed for owner review because the intended designs prohibit trusted-service bypass; no broad ignores. Bootstrap Blob diagnostic settings are prepared as opt-in (default null) pending cost approval. All six local Terraform format/validate checks passed after these changes. No live plan/apply, hosted enforcement run, negative gate test, state telemetry proof or merge protection verification has yet occurred. The existing run 2 evidence establishes only the previous CI configuration.
+
+## Third hosted execution - 2026-12-21
+
+[Terraform CI run 3](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone/actions/runs/50862680887), commit `e00b3cd`, completed successfully. All eleven job conclusions verified; independently reviewed lint, secret and both Trivy logs. The new gate ran Trivy config with severity HIGH,CRITICAL and exit code 1, and passed. The full advisory scan returned exactly eight remaining issues: AZU-0057, AZU-0058, AZU-0060 and AZU-0061 on each Storage account (six Medium, two Low). AZU-0012 no longer appears after the Terraform ACL change. AZU-0010 is covered by the two time-limited, resource-specific exceptions in ADR-0006; the absence of a reported finding is not equivalent to removal of an underlying exception. The operator committed and pushed the reviewed baseline; no cloud changes were made by CI. Live ACL verification, negative gate test, required check/merge protection and state telemetry approval remain pending.
+
+## Workload ACL plan review - 2026-12-21
+
+Operator generated the saved `hardening-acl.tfplan` in the Corp workload root. Independently inspected the saved plan JSON locally without exposing identifiers or sensitive values. Exactly one proposed in-place update (`azurerm_storage_account.workload_data`); zero additions or deletions. Public network access remains false before and after. Planned network rules set default action Deny, bypass None, no IP or virtual-network allow rules and no private-link resource instance exceptions. No other resource actions. The saved plan is gitignored. Live apply, configuration readback and repeat plan remain pending; plan review is not evidence of deployment.
+
+Operator reported a post-change Terraform plan with `No changes. Your infrastructure matches the configuration.` This establishes reported Terraform reconciliation after the reviewed ACL plan. The independent Azure CLI readback attempt did not complete because the example used an incorrect Terraform output name. The correct output is `workload_storage_account_id`; pass it to `az storage account show --ids` to avoid ambiguity about the current CLI subscription. The apply summary was not supplied, and direct ARM configuration readback and renewed private data-plane access tests are still pending. No new Azure compute is required merely to capture the management-plane readback.
+
+## Negative gate regression preparation
+
+Added a scanner-only fixture outside the Terraform deployment roots and a second step in the existing `iac-security-gate` job. The step uses the installed pinned Trivy CLI with the gate's HIGH/CRITICAL severity and exit code 1, and verifies both the exact failure status and the expected AZU-0012 critical finding. The fixture has no Azure credentials or identifiers and is never applied. Local formatting of the fixture and all actual roots passed. Hosted regression execution is pending; Trivy is not installed in the local execution environment. This test is intentionally independent of live resource deployment and does not verify protected-branch merge enforcement.

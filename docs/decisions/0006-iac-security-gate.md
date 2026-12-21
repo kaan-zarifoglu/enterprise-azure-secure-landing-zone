@@ -1,6 +1,6 @@
 # ADR-0006: Risk-based IaC security gate and state telemetry
 
-**Status:** Proposed for project-owner review; Terraform and CI configuration prepared, locally validated, not yet deployed or verified in hosted CI.  
+**Status:** Accepted for lab CI by project-owner commit/push; hosted High/Critical gate passed in run 3. Live ACL change, negative gate test, state telemetry and required merge protection pending.
 **Date:** 2026-12-21  
 **Requirements:** SEC-04, SEC-05, SEC-08, SEC-09, BR-05
 
@@ -15,14 +15,14 @@ The first two hosted Trivy configuration scans reported ten findings affecting t
 3. Keep the existing advisory inventory of unsuppressed findings at all severities. Add an independent HIGH/CRITICAL job with exit code 1. Review medium/low/unknown findings from the advisory job; do not claim they are resolved or enforced. No global rule or file exclusions. CI remains credential-free, with no plan/apply and no remote backend access.
 4. Prepare an optional Blob service diagnostic setting in bootstrap targeting the existing Security workspace, with explicit StorageRead, StorageWrite and StorageDelete categories. Default null means no deployment or log ingestion. Set the workspace ID only after cost, source/destination RBAC, and existing diagnostic inventory review. The dependency is a supplied ARM ID, not remote-state access. Remove this setting before deleting the Security workspace during cleanup.
 
-## Proposed narrowly scoped exceptions (owner acceptance required before push)
+## Narrowly scoped exceptions (accepted for lab CI by owner push on 2026-12-21)
 
 | ID | Exact resource / check | Rationale and compensating controls | Owner | Expiry |
 |---|---|---|---|---|
 | EX-01 | `terraform/bootstrap/main.tf` / `azurerm_storage_account.state` / AZU-0010 | Trusted service bypass is deliberately not required. State ingress is default Deny with only the approved operator IP, Entra-only access, container-scoped role, TLS and recovery controls (T-08). | Platform/security project owner | 2027-01-21 |
 | EX-02 | `terraform/stacks/05-workload-corp-prod/private_storage.tf` / `azurerm_storage_account.workload_data` / AZU-0010 | Intended private-only path (T-04). Public access disabled, explicit default Deny and no trusted service bypass; Entra-only access and scoped identity. New ACL configuration is not yet deployed. | Platform/security project owner | 2027-01-21 |
 
-Inline Trivy ignores specify only the resource/check and expiry. Reassess upon architecture change or expiry; remove when no longer justified. An expired exception must not be extended without review. The owner reviews these entries before committing/pushing. The gate must still detect other high/critical findings. No exceptions for AZU-0012 or unrelated resources.
+Inline Trivy ignores specify only the resource/check and expiry. Reassess upon architecture change or expiry; remove when no longer justified. An expired exception must not be extended without review. The operator pushed the reviewed exception configuration as commit `e00b3cd`; this is lab owner acceptance, not formal organisational risk sign-off. The gate must still detect other high/critical findings. No exceptions for AZU-0012 or unrelated resources.
 
 ## Residual risk and treatment
 
@@ -39,7 +39,7 @@ Review all residual risks by 2027-01-21 or before publication, whichever is earl
 ## Verification
 
 - Local Terraform format and validate in all six roots. Verify hosted advisory and gate results after push. Review precise remaining finding IDs and ensure no blanket suppression.
-- Demonstrate a negative gate test on an isolated branch or disposable local fixture with a deliberately noncompliant Terraform-only storage definition and no apply; remove the fixture afterward. A passing gate alone does not establish merge protection. Configure and verify required status checks separately if available in the private repository plan.
+- Run the isolated synthetic regression fixture in `tests/fixtures/trivy-negative`, which is outside the deployment roots and must never be applied. After the real gate passes, CI tests that Trivy returns exit code 1 and reports AZU-0012 (Critical) for the fixture; the overall regression step passes only with both conditions. This is a persistent scanner test, not a deployable environment. A passing gate alone does not establish merge protection. Configure and verify required status checks separately if available in the private repository plan.
 - For workload ACL change, inspect a saved plan; expect at most one in-place Storage change, or no change if Azure already has equivalent live ACLs. Stop on any create/delete/replacement or unrelated drift. Inspect public network access, default ACL action, bypass and allowed lists after apply. Revalidate private access with an existing approved client or a separately approved short-lived validation client; do not create new compute automatically.
 - For state logging, check cost approval and the actual existing Security workspace and diagnostic settings first. Enable the optional input and expect one diagnostic setting addition only (or review import if already present). Verify configuration, trigger a harmless read of existing state metadata without displaying content, and verify fresh matching Blob log ingestion scoped to the state account. Do not modify or delete state to generate a test event. Review ingestion costs and retain or disable the setting based on the approved window.
 

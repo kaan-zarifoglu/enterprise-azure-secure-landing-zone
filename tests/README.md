@@ -23,3 +23,7 @@
 For negative tests, use a harmless canary in an explicitly scoped disposable lab resource group, and clean it up promptly if a deployment unexpectedly succeeds.
 
 Add detailed manual procedures and automated tests once architecture is concrete. Record results using the [evidence template](../evidence/test-result-template.md).
+
+### T-14 negative static gate test
+
+`fixtures/trivy-negative/main.tf` is a synthetic, deliberately noncompliant Terraform-only input outside all deployment roots. Never initialise, plan or apply this fixture. The `iac-security-gate` job first checks real infrastructure code, then scans the isolated fixture with the installed pinned Trivy version, HIGH/CRITICAL severity and exit code 1. The test only passes when the scanner returns exactly 1 and reports AZU-0012 (CRITICAL); a setup failure or unrelated finding alone is not sufficient. No Azure credentials or resources are used.

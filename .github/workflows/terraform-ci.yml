@@ -110,6 +110,26 @@ jobs:
           severity: 'HIGH,CRITICAL'
           hide-progress: true
           cache: false
+      - name: Verify the gate rejects an isolated insecure fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/trivy-negative-canary.txt"
+          trivy --version
+          set +e
+          trivy config --severity HIGH,CRITICAL --exit-code 1 --format table --output "$report" tests/fixtures/trivy-negative
+          status=$?
+          set -e
+          if [ "$status" -ne 1 ] || [ ! -s "$report" ]; then
+            echo "FAIL: expected a scanner finding with exit code 1, received $status"
+            exit 1
+          fi
+          cat "$report"
+          if ! grep -Fq 'AZU-0012 (CRITICAL)' "$report"; then
+            echo 'FAIL: expected critical storage network finding was not detected'
+            exit 1
+          fi
+          echo 'PASS: negative canary was rejected by the HIGH/CRITICAL gate (AZU-0012, exit code 1)'
 
   secrets:
     runs-on: ubuntu-latest
