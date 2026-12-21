@@ -93,14 +93,14 @@ variable "enable_validation_vm" {
   default     = false
 }
 
-variable "github_oidc_repository" {
-  description = "Exact GitHub owner/repository for the optional read-only OIDC test. Null disables federation until the reviewed repository/environment exists."
+variable "github_oidc_subject" {
+  description = "Exact immutable subject observed in the approved GitHub oidc-readonly environment. Null disables federation."
   type        = string
   default     = null
 
   validation {
-    condition     = var.github_oidc_repository == null ? true : can(regex("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", var.github_oidc_repository))
-    error_message = "Provide the exact GitHub owner/repository (not a URL), or leave null."
+    condition     = var.github_oidc_subject == null ? true : can(regex("^repo:[A-Za-z0-9_.-]+@[0-9]+/[A-Za-z0-9_.-]+@[0-9]+:environment:oidc-readonly$", var.github_oidc_subject))
+    error_message = "Provide the exact immutable OIDC subject from the subject-only preflight, or leave null."
   }
 }
 

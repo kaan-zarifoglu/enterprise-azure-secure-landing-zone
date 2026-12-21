@@ -19,7 +19,7 @@ enable_validation_vm = false
 
 # Optional OIDC read-only proof; enable only after creating the reviewed repository
 # and configuring the oidc-readonly GitHub environment and main-branch restriction.
-# github_oidc_repository = "your-github-owner/enterprise-azure-secure-landing-zone"
+# github_oidc_subject = "repo:your-github-owner@123456/enterprise-azure-secure-landing-zone@789012:environment:oidc-readonly" # Example only; copy the verified preflight subject.
 # validation_vm_size = "Standard_B2ats_v2" # Review subscription availability and billing.
 # validation_vm_zone = "1" # Optional explicit placement if other zones are restricted.
 # validation_vm_ssh_public_key = "ssh-rsa ..." # Supply only the public key when enabled.

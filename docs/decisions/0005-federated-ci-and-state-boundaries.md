@@ -1,12 +1,12 @@
 # ADR-0005: Separate credential-free static CI, scoped federation and state access
 
-**Status:** Proposed; opt-in read-only federation code prepared; no GitHub or Azure federation execution yet  
+**Status:** Accepted for tested lab proof; immutable subject preflight, OIDC login and scoped positive/negative ARM reads verified; deployment/state access not implemented
 **Date:** 2026-12-21  
 **Requirements:** SEC-03, SEC-08, BR-05
 
 ## Decision
 
-Keep PR/static CI credential-free with read-only repository permissions and Terraform backend disabled. The optional GitHub OIDC proof uses a distinct user-assigned managed identity, an exact repository/environment federated subject and Reader limited to the Corp workload resource group. Only the manually dispatched main-branch environment job requests an OIDC token. The Azure identity is not the workload managed identity and receives no blob data roles or Terraform state permissions. Do not configure federation until the actual repository, approved environment, main-branch restriction and available protection/approval controls have been reviewed. Do not claim a protected deployment approval unless the GitHub plan supports it and it has been configured and tested.
+Keep PR/static CI credential-free with read-only repository permissions and Terraform backend disabled. The optional GitHub OIDC proof uses a distinct user-assigned managed identity, an exact immutable repository/environment federated subject verified by the GitHub preflight and Reader limited to the Corp workload resource group. Only the manually dispatched main-branch environment job requests an OIDC token. The Azure identity is not the workload managed identity and receives no blob data roles or Terraform state permissions. Do not configure federation until the actual repository, approved environment, main-branch restriction and available protection/approval controls have been reviewed. Do not claim a protected deployment approval unless the GitHub plan supports it and it has been configured and tested.
 
 The current state Storage account is IP-restricted to the operator's approved public IP. Entra federation solves authentication, not network reachability. Do not add all GitHub-hosted runner IP ranges, open the backend, enable shared keys or grant the OIDC reader state access to make this test pass. The proof uses ARM resource reads only, independent of the remote backend. Azure state files remain in the existing protected shared container with separate keys; these are lifecycle but not RBAC isolation boundaries.
 

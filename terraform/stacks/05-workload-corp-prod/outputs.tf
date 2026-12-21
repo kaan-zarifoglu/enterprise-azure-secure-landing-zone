@@ -65,5 +65,5 @@ output "validation_vm_private_ip" {
 
 output "github_oidc_reader_client_id" {
   description = "Client ID for the optional read-only GitHub OIDC identity; null when federation is disabled. Configure locally in the GitHub environment."
-  value       = var.github_oidc_repository == null ? null : azurerm_user_assigned_identity.github_oidc_reader[0].client_id
+  value       = var.github_oidc_subject == null ? null : azurerm_user_assigned_identity.github_oidc_reader[0].client_id
 }

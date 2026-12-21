@@ -4,7 +4,7 @@
 
 | Risk | Scenario | Related control | Residual consideration |
 |---|---|---|---|
-| R-01 | Excessive operator privileges permit unintended resource changes. | CTRL-03 | The T-08 IAM evidence showed a tenant-level elevated-access warning. Review root-scope roles and remove unneeded temporary elevation after required governance operations; validate effective permissions. PIM depends on licensing. |
+| R-01 | Excessive operator privileges permit unintended resource changes. | CTRL-03 | The T-08 and T-15 IAM evidence showed a tenant-level elevated-access warning; the T-15 screenshot reports one elevated user. The identity and required root-level access must be reviewed. Review root-scope roles and remove unneeded temporary elevation after required governance operations; validate effective permissions. PIM depends on licensing. |
 | R-02 | A workload exposes a sensitive service publicly. | CTRL-02, CTRL-04 | Test enforcement and exceptions; private access still requires authentication. |
 | R-03 | Unintended network routes permit prohibited traffic. | CTRL-06 | Validate effective routes and rules; firewall inspection is optional. |
 | R-04 | Missing or incorrect log routing creates monitoring blind spots. | CTRL-05 | Verify ingestion, retention and coverage across subscriptions. State Blob data-plane logging remains an open gap; optional diagnostics prepared, cost approval and ingestion proof pending (ADR-0006). |
