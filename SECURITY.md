@@ -34,5 +34,5 @@ Before public release:
   risk remains documented in T-16 and R-01. No privilege remediation or
   production-ready identity claim is made.
 - Confirm final diagrams, validation limits, cost/cleanup decision, licence and
-  publication review against the roadmap. Public visibility requires a separate
+  publication content against the documented scope and evidence. Public visibility requires a separate
   owner decision.
