@@ -73,7 +73,6 @@ The [security control matrix](docs/security-control-matrix.md) and [evidence reg
 | [Threat and residual risk register](docs/architecture/threat-and-risk-register.md) | Qualitative residual risks and proposed treatments |
 | [Policy lifecycle](docs/architecture/policy-lifecycle.md) | Staged enforcement and exception governance |
 | [Enterprise extension review](docs/architecture/enterprise-extensions-review.md) | Design and cost prerequisites for Firewall, subscription vending and resilience |
-| [Publication review](docs/publication-review.md) | Reviewed evidence, Git history and existing workflow-log scope; release gates and limitations |
 
 ### Scope limitations and future enterprise development
 
