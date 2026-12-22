@@ -1,5 +1,4 @@
-# Management — intentionally resource-free starter.
-# TODO: Implement operational monitoring workspace and configuration; export the workspace ID for approved diagnostic settings.
+# Operational Log Analytics workspace; subscription Activity Log exports are defined in diagnostics.tf.
 
 
 resource "azurerm_resource_group" "rg-law" {

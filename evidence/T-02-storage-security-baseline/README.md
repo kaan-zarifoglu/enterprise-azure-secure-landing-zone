@@ -60,6 +60,6 @@ The operator's first compliant deployment attempt returned `SubscriptionNotFound
 
 Both negative captures identify the Workload Landing Zones assignment and Enterprise scope of the initiative definition, demonstrating inherited policy enforcement. The reviewed screenshots contain no subscription or tenant GUIDs, account keys, tokens, or public IP addresses. Built-in policy GUIDs are public; the denied target names are synthetic test resource names.
 
-## Pending verification
+## Follow-up and limitations
 
-- Confirm the governance Terraform plan has no unexpected changes and remove the disposable test resource group after reviewing its contents. Record cleanup.
+The later [T-17 inventory](../T-17-cost-governance/README.md) found the earlier disposable test group absent. A T-02-specific repeat Terraform plan was not separately captured; later T-10/T-11 no-change plans do not establish that earlier outcome.

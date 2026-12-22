@@ -8,10 +8,8 @@ separate views of the same platform, rather than one crowded diagram.
 
 **Editable source:** Enterprise Azure Secure Landing Zone - Architecture Pack
 (Lucidchart). The native document is the editable master; PNGs are static,
-version-controlled exports. The owner retains the access-controlled master
-link in ignored local `source.local.md`. The public-facing documentation uses
-the repository PNGs and does not expose a private edit link. No public Lucid
-sharing permission was created.
+version-controlled exports. The editable master is access-controlled. This repository provides the
+version-controlled PNG exports rather than a public edit link.
 
 ## Diagram index
 

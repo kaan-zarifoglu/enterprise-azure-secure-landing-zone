@@ -1,6 +1,6 @@
 # Security Validation Plan
 
-**Status:** Execution in progress; observed results and limitations are tracked in the [evidence register](../evidence/README.md). Use dedicated owned lab resources, non-sensitive test data and approved test identities.
+**Status:** Laboratory validation plan; executed results, partial outcomes and limitations are tracked in the [evidence register](../evidence/README.md). Use dedicated owned lab resources, non-sensitive test data and approved test identities.
 
 | Test | Control | Procedure | Expected result |
 |---|---|---|---|
@@ -24,7 +24,7 @@
 
 For negative tests, use a harmless canary in an explicitly scoped disposable lab resource group, and clean it up promptly if a deployment unexpectedly succeeds.
 
-Add detailed manual procedures and automated tests once architecture is concrete. Record results using the [evidence template](../evidence/test-result-template.md).
+Static checks run in [Terraform CI](../.github/workflows/terraform-ci.yml); scoped live/configuration tests and inventory checks are documented in [engineering scripts](../scripts/README.md). Static checks do not replace runtime or effective-access evidence. Record additional results using the [evidence template](../evidence/test-result-template.md).
 
 ### T-14 negative static gate test
 

@@ -61,8 +61,8 @@ The operator ran `./scripts/New-LabCostBudgets.ps1 -VerifyOnly` and supplied the
 subscriptions returned PASS. The amounts (EUR 5/5/5/10), reported EUR currency,
 monthly period, enabled actual 50/80/100 percent email notification thresholds,
 and displayed expiry of 2027-11-30 match the approved design. The nominal sum
-is EUR 25 per month across separate scopes. The assistant reviewed the supplied
-output; it did not independently execute the Azure CLI. The transcript
+is EUR 25 per month across separate scopes. The sanitised supplied output was reviewed; the live Azure CLI execution
+was operator-performed, not independently repeated. The transcript
 constitutes the configuration evidence; a screenshot is not needed to duplicate
 the same proof. The recipient addresses were omitted and private Sandbox
 resources were excluded. No changes were made. Delivery, actual spend and

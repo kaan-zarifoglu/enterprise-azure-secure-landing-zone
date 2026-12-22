@@ -1,5 +1,4 @@
-# Security — intentionally resource-free starter.
-# TODO: Implement security monitoring destination and reviewed Defender settings. Enable optional Sentinel only if justified by tests and costs.
+# Dedicated security Log Analytics workspace and supporting Defender export solution.
 resource "azurerm_resource_group" "security" {
   name     = "rg-alz-security-weu"
   location = var.location

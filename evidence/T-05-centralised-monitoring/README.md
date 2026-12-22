@@ -75,13 +75,11 @@ The operator subsequently reported that an unfiltered `AzureActivity` query retu
 
 The operational workspace and persisted management state are independently verified. Initial KQL results appeared progressively: first Management and Security, then Corp. A corrected CLI screenshot confirms all four expected diagnostic settings have eight enabled categories and the intended workspace destination. Connectivity was initially absent; after a harmless tag-update retry on its disposable test resource group, the operator reported success. The final KQL capture shows all four named canary groups, two events each (eight Activity Log records total). The CLI creation transcript maps the canary names to their respective source subscriptions. The final aggregate does not expose subscription IDs or caller details; it demonstrates end-to-end Activity Log ingestion from the four approved sources, not collection of guest or resource-level logs.
 
-## Pending verification
+## Follow-up and limitations
 
-- Completed: capture the deployed workspace and persisted management state independently.
-- Completed: verify all four subscription Activity Log diagnostic settings and their intended destination.
-- Completed: retrieve events from all four disposable source groups in the central workspace using KQL; capture sanitised aggregated results.
-- Confirm cleanup of the four disposable Activity Log test groups; review billing and follow-up security telemetry configuration.
-- Validate billing exposure and avoid publishing identifiers, workspace keys, raw logs or state contents.
+- Workspace, distinct state blob, four diagnostic settings and the filtered KQL results were verified above.
+- The later [T-17 inventory](../T-17-cost-governance/README.md) found the four earlier disposable groups absent; exact cleanup timing was not independently captured.
+- Billing was reviewed for the dated T-17 snapshot; final charges and alert delivery were not verified. Keep raw logs, identifiers, workspace keys and state outside Git.
 
 Workspace provisioning alone does not satisfy SEC-05. End-to-end telemetry ingestion is required.
 
@@ -91,7 +89,7 @@ The operator implemented a second, dedicated Log Analytics workspace in the secu
 
 ## Defender for Cloud export extension - 2026-12-19
 
-The Corp subscription pricing inventory showed CloudPosture and listed workload plans at Free, with FoundationalCspm and Discovery reporting Standard as distinct plan entries. No paid Defender plan was intentionally enabled. A streaming recommendations-only export was designed from Corp to the separate Security workspace via a scoped AzureRM provider alias. Multiple direct automation creation attempts reached Azure but failed with destination workspace validation errors. The operator successfully created `ExportToWorkspace` through the Azure portal, then reconciled its lowercase destination resource ID and assessment rule into Terraform. The corrected import-only plan passed and the operator supplied the successful apply summary: one imported, zero added, changed or destroyed. See the [security stack troubleshooting history](../../terraform/stacks/03-security/README.md). The exact cause of the initial validation failure is not established.
+The Corp subscription pricing inventory showed CloudPosture and listed workload plans at Free, with FoundationalCspm and Discovery reporting Standard as distinct plan entries. No paid Defender plan was intentionally enabled. A streaming recommendations-only export was designed from Corp to the separate Security workspace via a scoped AzureRM provider alias. Multiple direct automation creation attempts reached Azure but failed with destination workspace validation errors. The operator successfully created `ExportToWorkspace` through the Azure portal, then reconciled its lowercase destination resource ID and assessment rule into Terraform. The corrected import-only plan passed and the operator supplied the successful apply summary: one imported, zero added, changed or destroyed. See the [security stack adoption and scope](../../terraform/stacks/03-security/README.md). The exact cause of the initial validation failure is not established.
 
 | File | Expected evidence |
 |---|---|

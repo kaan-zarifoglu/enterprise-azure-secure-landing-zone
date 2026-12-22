@@ -1,5 +1,7 @@
 # Enterprise Azure Secure Landing Zone
 
+[![Terraform CI](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone/actions/workflows/terraform-ci.yml/badge.svg?branch=main)](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone/actions/workflows/terraform-ci.yml)
+
 **Azure · Terraform · Zero Trust · IAM · Governance · Security Monitoring · DevSecOps**
 
 > Independent Cloud Security Engineering portfolio | Implemented and tested Azure lab | Architecture snapshot: 21 December 2026 | Not production infrastructure.
@@ -18,6 +20,7 @@ This project implements an enterprise-inspired Azure landing zone with Terraform
 | 6 Terraform roots | Bootstrap plus five operational stacks with distinct state keys; all six validated in hosted CI |
 | 21/21 configuration checks | Operator-provided live ARM readback of workload Storage ACLs and both subnet NSGs |
 | 11 hosted CI jobs passed | Terraform format/validate, lint, secret detection, advisory scanning and enforced HIGH/CRITICAL IaC gate |
+| Protected default branch | Pull requests and ten required CI checks; active ruleset, no bypass actors; independent reviewer approval not required in the solo lab |
 | Scoped OIDC federation | Azure-credential-free static CI separated from a manual, read-only federated Azure workflow; adjacent RG access denied |
 | 29 selected MCSB v1 controls | Evidence-linked benchmark mapping with explicit partial coverage and gaps; not a compliance score |
 | 4/4 budget checks | EUR 25 nominal combined monthly notification thresholds; no hard spending cap |
@@ -78,7 +81,7 @@ The [security control matrix](docs/security-control-matrix.md) and [evidence reg
 
 - The main lab operator retains explicitly documented standing elevated and overlapping administrative roles; delegated RBAC tests do not establish operator least privilege. PIM, Conditional Access and independent operational identities remain future work.
 - Separate remote state keys share one container and operator role. The current backend is public-endpoint/IP-restricted, not Private Link. The read-only GitHub identity is not authorised for backend operations or deployment.
-- Static CI checks are enforced at workflow level; required branch merge rules, automated deployment approvals, private runners and state isolation remain unverified. Eight Medium/Low advisory findings and two time-limited exceptions are documented in [ADR-0006](docs/decisions/0006-iac-security-gate.md).
+- An active default-branch ruleset requires pull requests and ten successful CI checks ([T-14 repository protection verification](evidence/T-14-devsecops-ci/README.md)). Independent reviewer approval is not required in this solo lab. Automated deployment approvals, private runners and identity-level state isolation remain unverified. Eight Medium/Low advisory findings and two time-limited exceptions are documented in [ADR-0006](docs/decisions/0006-iac-security-gate.md).
 - Central log queries and scoped manual detection are verified; paid Defender workload protection, Microsoft Sentinel, automated scheduled security alerts and state data-plane logging are not implemented. No full SOC incident response exercise is claimed.
 - No Azure Firewall, cross-region resilience or subscription vending service is deployed. Native storage recovery settings are configured, but RPO/RTO and restore/failover were not tested.
 

@@ -1,6 +1,6 @@
 # ADR-0002: Independent Terraform roots and state
 
-**Status:** Accepted; implementation in progress  
+**Status:** Accepted; six roots and five operational remote state keys implemented; permission isolation is design-only  
 **Date:** 2026-12-16  
 **Requirements:** SEC-03, SEC-08
 
@@ -19,7 +19,7 @@ Use a bootstrap root and separate governance, management, security, connectivity
 
 ## Consequences
 
-Dependencies and deployment order need documentation. State access must be restricted; state and plans may contain sensitive values. Plan to use Entra-authenticated storage, with local CLI initially and federated CI authentication after a separate setup.
+Dependencies and deployment order need documentation. State access must be restricted; state and plans may contain sensitive values. Entra-authenticated storage and local CLI access are implemented. The five operational keys share one container and operator boundary; the optional federated GitHub Reader is a separate ARM read-only proof, not a backend or deployment identity.
 
 ## Validation
 

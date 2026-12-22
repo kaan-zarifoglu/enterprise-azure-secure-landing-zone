@@ -1,6 +1,6 @@
 # ADR-0001: Separate platform and workload subscriptions
 
-**Status:** Proposed  
+**Status:** Accepted; four project subscription boundaries implemented (T-01)  
 **Date:** 2026-12-16  
 **Requirements:** BR-02, SEC-01, SEC-03
 
@@ -10,7 +10,7 @@ Shared services and workload teams require distinct ownership, permissions and b
 
 ## Decision
 
-Plan dedicated connectivity, management, security and corporate workload subscriptions in one Entra tenant within the project hierarchy.
+Use dedicated connectivity, management, security and corporate workload subscriptions in one Entra tenant within the project hierarchy. The existing Sandbox is represented in hierarchy placement only and excluded from operational scope.
 
 ## Alternatives considered
 

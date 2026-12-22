@@ -53,7 +53,7 @@ Use distinct identities and `Storage Blob Data Contributor` at each correspondin
 
 ## Residual risk and decision
 
-The design is adequate as a portfolio enterprise extension, not a production deployment claim. No new cost, hosted apply credentials, role assignment, migration or network changes are needed for the verified lab scope. Treat shared state-container access and broad main-user roles as explicit limitations. Do not reuse the T-15 Reader identity for an apply. Reassess the existing read-only federation before publishing the repository and retire it under a separately reviewed cleanup plan if not operationally required.
+The design is adequate as a portfolio enterprise extension, not a production deployment claim. No new cost, hosted apply credentials, role assignment, migration or network changes are needed for the verified lab scope. Treat shared state-container access and broad main-user roles as explicit limitations. Do not reuse the T-15 Reader identity for an apply. Periodically reassess the existing read-only federation and retire it under a separately reviewed cleanup plan if not operationally required.
 
 ## References
 

@@ -1,7 +1,9 @@
 # T-14 - DevSecOps Static CI and Repository Security
 
 **Controls:** CTRL-08, CTRL-09  
-**Status:** Local formatting and validation passed for all six Terraform roots. Pass for static CI scope: hosted run 4 passed all eleven jobs including the real HIGH/CRITICAL gate and negative regression. Workload Storage ACL readback passed in the operator's live Azure CLI session on 2026-12-21. Eight medium/low advisory findings remain; state telemetry, merge protection and independent deployment/state permissions remain pending separately.
+**Status (2026-12-22):** Pass for static CI and verified default-branch rule scope. All six Terraform roots validated; the reviewed main CI passed all eleven jobs including the real HIGH/CRITICAL gate and negative regression. The operator-provided live workload ACL readback passed on 2026-12-21. The active ruleset requires pull requests and ten CI checks, with no configured bypass actors. Eight medium/low advisory findings remain. State telemetry, independent reviewer/deployment approval and independent deployment/state permissions remain unverified or design-only.
+
+The dated sections below preserve the original verification sequence; intermediate pending items describe their historical stage, not the current repository status.
 
 ## Local checks - 2026-12-21
 
@@ -92,7 +94,7 @@ Added a scanner-only fixture outside the Terraform deployment roots and a second
 
 [Terraform CI run 4](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone/actions/runs/50865936400), commit `06e0dfc`: all eleven jobs passed. Independently reviewed the actual `iac-security-gate` job log. The real gate succeeded; its subsequent isolated fixture was scanned by Trivy 0.77.0 and returned one Critical failure, AZU-0012, with exit code 1. The script verified the status and exact finding and emitted `PASS: negative canary was rejected by the HIGH/CRITICAL gate (AZU-0012, exit code 1)`. Green CI is expected because rejection was the test's acceptance criterion. No Terraform plan/apply or Azure authentication occurred. This verifies scanner enforcement for the tested fixture, not repository merge protection or live cloud denial. Hosted T-14 static CI scope passed.
 
-Independently reviewed the operator's [negative gate screenshot](03-iac-security-gate-success.png). The successful job list, Critical AZU-0012 report and expected exit-code-1 PASS message are visible. Displayed resource names are synthetic fixture values; no actual Azure identifiers, secrets, tokens or local paths are visible. Suitable for the intended public evidence set after overall publication review.
+Independently reviewed the operator's [negative gate screenshot](03-iac-security-gate-success.png). The successful job list, Critical AZU-0012 report and expected exit-code-1 PASS message are visible. Displayed resource names are synthetic fixture values; no actual Azure identifiers, secrets, tokens or local paths are visible. This is a scanner-only result, not a live Azure deployment test.
 
 ## Final configuration readback preparation
 
@@ -111,8 +113,27 @@ All 21 checks passed, including all seven Storage configuration checks:
 disabled public network access, disabled anonymous Blob and shared-key access,
 HTTPS-only with minimum TLS 1.2, default ACL Deny, bypass None and no returned
 IP/VNet/resource allow exceptions. The read-only script queried the specific
-project account via ARM. The assistant reviewed the supplied output against the
-tracked baseline; it did not independently run the live Azure CLI. The result
+project account via ARM. The sanitised supplied output was reviewed against the tracked baseline;
+the live Azure CLI command was executed by the operator. The result
 closes the pending workload ACL configuration readback for ADR-0006, not a
 renewed private data-plane test, state telemetry test, or merge protection test.
 No state access or Azure resource changes occurred during readback.
+
+## Public repository rule and static CI verification - 2026-12-22
+
+| Check | Observed outcome |
+|---|---|
+| Reviewed default-branch commit | `f9e5790`; [Terraform CI](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone/actions/runs/51001601669) reported success, all eleven jobs passed |
+| Required gate | Real HIGH/CRITICAL gate succeeded; the isolated AZU-0012 Critical fixture returned exit code 1 and the expected PASS marker |
+| Advisory findings | Six Medium and two Low; zero High/Critical reported by the current real configuration scan, subject to the two documented expiring exceptions |
+| Secret scan | Current-source filesystem secret job passed |
+| Branch rules | [main-branch-protection](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone/rules/30160518) active on the default branch; PR required; deletion and non-fast-forward updates restricted; no configured bypass actors |
+| Required checks | format, lint, six root validations, iac-security-gate and secrets (ten checks); strict status-check policy |
+| Reviewer and deployer boundaries | Zero required approving reviewers in this solo lab. The all-severity advisory scan is informative, not a required merge check. No independent deployment approval or hosted apply verified. |
+
+Repository metadata, the ruleset and actual job logs were inspected. The preceding
+documentation PRs were merged only after their CI completed. This establishes
+the configured rules and successful permitted merge path, not a separately
+attempted prohibited direct push or failed-check merge test. GitHub environment
+branch policy and live Azure role-assignment state were not reinspected in this
+review. No Azure authentication, Terraform plan/apply or state access was performed.

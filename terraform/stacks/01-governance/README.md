@@ -33,9 +33,10 @@ Management group and association resources include `prevent_destroy`; later clea
 
 - `versions.tf`: Terraform and AzureRM constraints.
 - `providers.tf`: Explicit tenant and subscription context.
-- `variables.tf`: Starter inputs, extend once design is confirmed.
-- `main.tf`: Resource composition to implement.
-- `outputs.tf`: Add non-secret outputs when needed.
+- `variables.tf`: Typed governance inputs and validation.
+- `main.tf` and `imports.tf`: Management group hierarchy, associations and brownfield adoption.
+- Policy and RBAC files: Scoped baseline, Corp guardrails, Blob diagnostics audit and delegated roles.
+- `outputs.tf`: Governance outputs.
 - `terraform.tfvars.example`: Placeholder inputs, not real identifiers.
 - `backend.tf` and `backend.hcl.example`: Partial backend configuration; use after bootstrap.
 
