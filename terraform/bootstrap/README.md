@@ -47,7 +47,7 @@ The configuration, network, recovery and container access evidence has been capt
 - `versions.tf`: AzureRM 5.0.0 provider requirement.
 - `.terraform.lock.hcl`: resolved provider version and checksums; include in source control.
 - `providers.tf`: Explicit tenant and subscription context.
-- `variables.tf`: Starter inputs, extend once design is confirmed.
+- `variables.tf`: Typed bootstrap inputs and validation.
 - `main.tf`: Resource group, state storage account, private container and container-scoped role assignment.
 - `outputs.tf`: Non-secret state resource names for backend configuration.
 - `terraform.tfvars.example`: Placeholder inputs, not real identifiers.

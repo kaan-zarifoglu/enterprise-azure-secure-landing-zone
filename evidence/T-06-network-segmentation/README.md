@@ -84,8 +84,8 @@ disabled default outbound access, enabled endpoint NSG-specific network
 policies, three expected workload custom rules and two expected private endpoint
 custom rules, with matching rule properties and priorities. This is live
 management-plane configuration evidence supplied by the operator and reviewed
-against the script and Terraform baseline; the assistant did not independently
-execute the Azure CLI session. This closes the missing configuration verification
+against the script and Terraform baseline; live Azure CLI execution was
+operator-performed, not independently repeated. This closes the missing configuration verification
 scope, not additional data-plane, route, RBAC or endpoint enforcement tests.
 No new VM or resource change was required. T-04 and the historical T-06 runtime
 and Network Watcher results remain separately scoped.

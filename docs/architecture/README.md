@@ -36,9 +36,9 @@ views with repository-native PNG exports, including explicit lab/target separati
 | Automation | Six Terraform roots, enforced static CI gates and independently scoped read-only OIDC validation | Federated deployment identity and approval-gated CI/CD |
 | Terraform state | Deployed state storage in the management subscription; five operational remote state keys using Entra ID and IP-restricted access, sharing one private container | Private endpoint, private runner and separate identity-level state boundaries |
 
-## Preliminary IP address plan
+## Lab IP address plan
 
-| Network | Proposed range |
+| Network | Range (firewall reserved only) |
 |---|---|
 | Hub VNet | 10.10.0.0/16 |
 | Corp spoke VNet | 10.20.0.0/16 |

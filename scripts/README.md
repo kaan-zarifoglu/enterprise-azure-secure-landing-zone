@@ -35,4 +35,4 @@ After the extended Storage Baseline has reached Deny enforcement, run the live c
 
 The expected output consists of `ALZ_GUARDRAIL:` status messages for both denied operations, the successful compliant account and confirmed group deletion. Do not mark unrelated errors or unverified denial attribution as a pass.
 
-Deployment and cleanup automation should use explicit scopes, reviewable plans and clear approval steps once implementation is ready.
+Deployment and cleanup require explicit scopes, reviewable plans and clear approval steps; see the [lab runbook](../docs/deployment-and-cleanup.md).

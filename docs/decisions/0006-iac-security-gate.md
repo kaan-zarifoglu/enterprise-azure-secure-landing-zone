@@ -1,6 +1,6 @@
 # ADR-0006: Risk-based IaC security gate and state telemetry
 
-**Status:** Accepted for lab CI; hosted High/Critical gate passed in run 3 and the negative regression passed in run 4. Workload ACL live ARM readback passed per operator (T-14); state telemetry and required merge protection pending.
+**Status:** Accepted for lab CI; hosted High/Critical gate passed in run 3 and the negative regression passed in run 4. Workload ACL live ARM readback passed per operator (T-14); default-branch PR and required-check rules verified on 2026-12-22 (T-14). State telemetry remains pending.
 **Date:** 2026-12-21  
 **Requirements:** SEC-04, SEC-05, SEC-08, SEC-09, BR-05
 
@@ -34,12 +34,12 @@ Inline Trivy ignores specify only the resource/check and expiry. Reassess upon a
 | AZU-0060 Both | Deferred CMK | Existing service-level encryption uses Microsoft-managed keys. Customer key control, lifecycle, recovery and cost need design review. |
 | AZU-0061 Both | Deferred double encryption | Existing accounts cannot enable account-level infrastructure encryption in place. No destructive replacement to satisfy a scanner. Consider on future provisioning if required. |
 
-Review all residual risks by 2027-01-21 or before publication, whichever is earlier. No change to paid services or licence configuration is approved by this ADR.
+Review all residual risks by 2027-01-21 and after material architecture changes. No change to paid services or licence configuration is approved by this ADR.
 
 ## Verification
 
 - Local Terraform format and validate in all six roots. Verify hosted advisory and gate results after push. Review precise remaining finding IDs and ensure no blanket suppression.
-- Run the isolated synthetic regression fixture in `tests/fixtures/trivy-negative`, which is outside the deployment roots and must never be applied. After the real gate passes, CI tests that Trivy returns exit code 1 and reports AZU-0012 (Critical) for the fixture; the overall regression step passes only with both conditions. This is a persistent scanner test, not a deployable environment. A passing gate alone does not establish merge protection. Configure and verify required status checks separately if available in the private repository plan.
+- Run the isolated synthetic regression fixture in `tests/fixtures/trivy-negative`, which is outside the deployment roots and must never be applied. After the real gate passes, CI tests that Trivy returns exit code 1 and reports AZU-0012 (Critical) for the fixture; the overall regression step passes only with both conditions. This is a persistent scanner test, not a deployable environment. A passing gate alone does not establish merge protection. The active default-branch ruleset was separately verified on 2026-12-22 (T-14), including the required IaC gate and secret scan. Review rules after repository changes; independent human approval is not required in the solo lab.
 - For workload ACL change, inspect a saved plan; expect at most one in-place Storage change, or no change if Azure already has equivalent live ACLs. Stop on any create/delete/replacement or unrelated drift. Inspect public network access, default ACL action, bypass and allowed lists after apply. Revalidate private access with an existing approved client or a separately approved short-lived validation client; do not create new compute automatically.
 - For state logging, check cost approval and the actual existing Security workspace and diagnostic settings first. Enable the optional input and expect one diagnostic setting addition only (or review import if already present). Verify configuration, trigger a harmless read of existing state metadata without displaying content, and verify fresh matching Blob log ingestion scoped to the state account. Do not modify or delete state to generate a test event. Review ingestion costs and retain or disable the setting based on the approved window.
 

@@ -4,12 +4,13 @@
 
 **Requirement:** SEC-09
 
-**Date:** 2026-12-21
+**Date:** 2026-12-21; repository evidence updated 2026-12-22.
 
-**Status:** Partial pass - requirements/control/test/evidence traceability,
-selected framework mapping, qualitative risk review, Cost Analysis snapshot
-and scoped publication-sensitive content review documented. Formal
-risk acceptance, fresh hosted CI and explicit release approval remain separate.
+**Status:** Pass for scoped lab assurance - requirements/control/test/evidence
+traceability, selected framework mapping, qualitative risk review, cost snapshot
+and scoped content review documented. Current public repository CI and active
+ruleset separately verified through T-14. No formal certification, exhaustive
+secret assurance or organisational risk acceptance is claimed.
 
 ## Assessment scope
 
@@ -31,8 +32,8 @@ from current ARM readbacks, operator-provided results and planned controls.
 | Qualitative risk review and ownership | Nine scenarios, illustrative residual ratings, proposed role owners and treatment reviewed in the [risk register](../../docs/architecture/threat-and-risk-register.md); only the existing lab operator privilege retention decision is explicitly recorded. | Pass for documented assessment, not formal organisational acceptance |
 | Cost review | [T-17 displayed December-to-date project cost snapshot](../T-17-cost-governance/02-cost-analysis-summary.txt), approximately EUR 0.31 from rounded subscription rows; prior inventory confirmed expected validation residues absent. No deletion/new spend approved. | Pass for snapshot review; final charges not verified |
 | Publication-sensitive content review | Scoped review: 7 local commits/168 historical text blobs, 61 screenshots and 6 diagram exports, 67 discovered GitHub Actions job logs reviewed by the documented methods; MIT selected, private master link excluded from Git. | Pass for scoped review, not exhaustive secret guarantee |
-| Final local candidate review | 54 intended Terraform source files passed formatting, all six roots passed local validation, all 425 relative Markdown links resolved and no sensitive filename candidates identified. Local ignored input formatting not changed. | Pass for checked-in candidate; fresh hosted CI pending |
-| Final release disposition | Final private commit/push, fresh hosted CI and owner visibility decision remain pending. No enterprise certification, full test coverage or implied risk acceptance inferred from the review. | Pending |
+| Historical candidate validation (2026-12-21) | 54 Terraform source files passed formatting, all six roots passed local validation, all 425 relative Markdown links resolved and no sensitive filename candidates were identified at that snapshot. | Pass for reviewed candidate |
+| Public repository verification (2026-12-22) | The repository is public; [reviewed main CI](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone/actions/runs/51001601669) passed all eleven jobs, including the secret scan and enforced HIGH/CRITICAL gate. [Active default-branch ruleset](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone/rules/30160518) requires pull requests and ten checks (see T-14). Independent reviewer approval is not required. | Pass for tested repository scope |
 
 ## Local test traceability
 
@@ -48,10 +49,11 @@ from current ARM readbacks, operator-provided results and planned controls.
 | CTRL-08 | [T-08](../T-08-terraform-governance-adoption/README.md), [T-14](../T-14-devsecops-ci/README.md), [T-15](../T-15-github-oidc/README.md), [T-17](../T-17-cost-governance/README.md) |
 | CTRL-09 | T-09 (this record); [T-14](../T-14-devsecops-ci/README.md), [T-16](../T-16-privileged-access-review/README.md), [T-17](../T-17-cost-governance/README.md) |
 
-The final assessment must preserve the limitations of T-08, T-14, T-15 and
-T-16. A read-only identity is not a deployer. A successful CI gate is not proof
-of required merge checks. Current residue absence is not evidence of exactly
-when historic cleanup happened. Configured budgets are not spend limits.
-Traceability has been checked; visual sanitisation of the full publication
-set is a separate release gate. No Azure resource or repository visibility
-was changed for the assurance review.
+The assessment preserves the limitations of T-08, T-14, T-15 and T-16.
+A read-only identity is not a deployer. Repository rules were inspected
+separately from green CI; they do not demonstrate independent deployment
+approval. Current residue absence is not evidence of exactly when historical
+cleanup happened. Configured budgets are not spend limits. Scoped content
+reviews do not guarantee that all secrets or private information are absent
+from history, image pixels or workflow logs. No live Azure resource changes
+were made for this assurance review.

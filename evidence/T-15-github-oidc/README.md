@@ -7,6 +7,8 @@ This test demonstrates a separate GitHub federated workflow identity with no cli
 
 ## Prerequisites and procedure
 
+The dated sections record historical development and test states; the status at the top and the final evidence describe the completed scoped proof.
+
 1. Review the repository content for sensitive source, screenshot pixels and ignored state/plan files before any external push. Create or choose the actual GitHub repository; a private staging repository is appropriate before public publication if desired and approved by the owner.
 2. Configure GitHub environment `oidc-readonly`, restrict deployment branches to `main`, and configure an approval/reviewer control if supported by the repository plan. The workflow is manually triggered and additionally restricts execution to main. Do not run untrusted PR code with OIDC credentials. Do not claim environment approval if unavailable.
 3. Set `github_oidc_subject` to the exact immutable subject observed by the `subject-only` workflow in the ignored Corp `terraform.tfvars`. With the temporary VM disabled, review a plan for three additions only: the identity, federated credential and RG Reader role. Apply only after reviewing the plan and confirming the environment branch restriction. The verified format is `repo:<owner>@<owner-id>/<repository>@<repository-id>:environment:oidc-readonly`; issuer GitHub's token service, audience `api://AzureADTokenExchange`.
@@ -18,9 +20,9 @@ This test demonstrates a separate GitHub federated workflow identity with no cli
 
 The approved ARM resource-group query succeeds without a client secret; excluded resource-group access fails due to authorization. No workflow token or role can modify resources through the assigned Reader role. No deployment, state access, private runner or branch approval is claimed verified before a separate test.
 
-## Repository prerequisites review - 2026-12-21
+## Historical repository prerequisites review - 2026-12-21 (before publication)
 
-The actual repository is private and its default branch is `main`. GitHub private-repository environment configuration/deployment branch restrictions require an eligible GitHub plan; verify availability before configuring an environment-bound trust. Do not incur subscription costs or make the repository public to enable it. If environments are unavailable, review an exact main-branch-bound subject with repository-level identifiers as a separate narrow lab design; it does not prove environment protection. GitHub's updated default subject format for newly created repositories includes immutable owner and repository IDs. Verify the actual `sub` claim (without logging the JWT or access token) in the selected workflow context before creating the Azure federated credential. The original name-only subject in the prepared code is not yet a verified match for this repository. No federation has been enabled.
+At the time of this preflight, the repository was private and its default branch was `main`. The repository is now public; current branch-rule verification is documented in T-14. GitHub private-repository environment configuration/deployment branch restrictions require an eligible GitHub plan; verify availability before configuring an environment-bound trust. Do not incur subscription costs or make the repository public to enable it. If environments are unavailable, review an exact main-branch-bound subject with repository-level identifiers as a separate narrow lab design; it does not prove environment protection. GitHub's updated default subject format for newly created repositories includes immutable owner and repository IDs. Verify the actual `sub` claim (without logging the JWT or access token) in the selected workflow context before creating the Azure federated credential. The original name-only subject in the prepared code is not yet a verified match for this repository. No federation has been enabled.
 
 References: [GitHub environments and plan availability](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments), [GitHub OIDC reference](https://docs.github.com/en/actions/reference/security/oidc).
 
@@ -48,7 +50,7 @@ Operator supplied the GitHub CLI output listing exactly one custom deployment br
 
 Two hosted annotations were observed: Azure Login reported `Failed to parse Azure CLI version`, but the subsequent OIDC login and ARM operations succeeded; the pinned `azure/login` action also emitted a Node.js 20 deprecation warning while running on Node.js 24. Record these as compatibility/dependency maintenance items, not failed controls. Review a trusted supported action revision before any pin change; do not broaden permissions to remove warnings.
 
-Independent direct role-assignment inventory and final no-change plan are pending. Do not claim enforced deployment approvals (not tested), remote-state access, or a full deployment path. Capture sanitised screenshots of the observed scoped verification and assigned Reader role.
+At this stage the broader role inventory and repeat plan were not yet captured. The following final evidence records the inspected scoped IAM assignment and reported repeat plan. Independent tenant-wide role inventory, enforced deployment approvals, remote-state access and a full deployment path were not verified.
 
 ## Final evidence review - 2026-12-21
 
@@ -56,4 +58,4 @@ Independent direct role-assignment inventory and final no-change plan are pendin
 - [Scoped Reader IAM assignment](02-oidc-reader-rbac.png): Corp resource-group IAM filtered to the dedicated GitHub reader identity, showing one Reader assignment, Managed identity type and `This resource` scope. The identifier is visually redacted; no unredacted Azure GUIDs or secrets are visible. This proves the visible assignment at the inspected resource group, not a complete cross-subscription or tenant-wide entitlement inventory. The portal also shows one tenant user with elevated access; retain this as a separate identified administrative risk (R-01) and review it before publication. Do not remove access without a scoped permission and recovery-path review.
 - Operator reported a successful post-apply `terraform plan -detailed-exitcode` with `No changes. Your infrastructure matches the configuration.` The reported no-change result corroborates the reviewed three-resource deployment.
 
-T-15 is complete for the tested read-only lab scope. No write canary, state access, deployment or deployment approval verification is claimed. The optional credential should be reviewed for retirement after the demonstration and before public sharing if not required operationally.
+T-15 is complete for the tested read-only lab scope. No write canary, state access, deployment or deployment approval verification is claimed. The optional credential should be periodically reviewed for retirement if not operationally required. The 2026-12-22 repository review verified the default-branch ruleset but did not independently reinspect current OIDC environment deployment restrictions or live Azure permissions.

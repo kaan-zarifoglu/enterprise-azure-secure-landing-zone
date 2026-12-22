@@ -22,7 +22,7 @@ Each provider takes explicit tenant and subscription inputs. Cross-subscription 
 
 Each operational root has a partial AzureRM backend and unique state key example. After bootstrap, copy its backend example to ignored `backend.hcl` and substitute approved values. The bootstrap root initially uses separate local state. Do not commit state, plans, real inputs or credentials. Commit provider lock files after resolving provider versions.
 
-Evaluate Azure Verified Modules and custom modules as documented in [modules](modules/README.md); record choices and versions before implementation.
+The lab uses explicit resources within independent roots. Reusable modules and Azure Verified Modules are future refactoring options when genuine reuse and ownership justify abstraction; no reusable module implementation is claimed.
 
 ## Validation
 
