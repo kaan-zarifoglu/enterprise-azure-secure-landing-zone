@@ -11,7 +11,6 @@ Read in this order:
 7. [Security control matrix](security-control-matrix.md)
 8. [Microsoft Cloud Security Benchmark v1 mapping](mcsb-control-mapping.md)
 9. [Deployment and cleanup guide](deployment-and-cleanup.md)
-10. [Publication review and remaining release gates](publication-review.md)
 
 The implemented lab baseline and design-only enterprise extensions are separately
 identified in each architecture view and evidence record. Verify controls before

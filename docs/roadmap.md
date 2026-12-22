@@ -108,7 +108,7 @@ A task is complete only when its implementation and, where applicable, validatio
 - [x] Complete final Corp Storage ACL and subnet/NSG configuration readback (T-06/T-14, 21/21 operator-reported live ARM checks; reviewed sanitised transcript).
 - [x] Complete final budget verification (T-17; 4/4 operator-reported read-only checks, reviewed sanitised transcript).
 
-- [x] Record test outcomes and sanitised evidence; [publication review](publication-review.md) checked current/historical image/text scope and discovered Actions logs.
+- [x] Record test outcomes and sanitised evidence; scoped checks covered current and historical image/text content and discovered Actions logs.
 - [x] Reconcile diagrams with implementation (six views, updated T-06/T-14 configuration readback and T-17 cost references, enterprise target distinct).
 - [x] Map selected local controls and evidence to pinned [MCSB v1 objectives](mcsb-control-mapping.md) (29 selected controls; v2 preview separately identified). Distinguish scoped verification, partial coverage and gaps without claiming certification.
 - [x] Document the qualitative [residual risk and responsibility review](architecture/threat-and-risk-register.md), including enterprise extension design, proposed owners and treatment; explicit lab privilege retention only, no implied production risk acceptance. Final release checks remain open.

@@ -17,10 +17,10 @@ logs in public issues. This lab has no production vulnerability-response SLA.
 
 ## Private repository release gate
 
-The initial repository is intended for private review. On 2026-12-21 the
+The original publication candidate was reviewed before public release. On 2026-12-21 the
 candidate text, seven local commits, 61 evidence screenshots, six diagram
 exports and 67 discovered GitHub Actions job logs were reviewed with the
-scoped methods documented in the [publication review](docs/publication-review.md).
+scoped pattern checks, visual inspection and manual review.
 Original/raw evidence stays outside Git. Offline OCR complemented visual
 review and manual inspection of flagged or unreadable files. Pattern-based
 checks do not guarantee the absence of all secrets or private information.
